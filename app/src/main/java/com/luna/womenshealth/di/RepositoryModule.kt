@@ -1,0 +1,20 @@
+package com.luna.womenshealth.di
+
+import com.luna.womenshealth.data.repository.CycleRepositoryImpl
+import com.luna.womenshealth.domain.repository.CycleRepository
+import dagger.Binds
+import dagger.Module
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+abstract class RepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindCycleRepository(
+        implementation: CycleRepositoryImpl
+    ): CycleRepository
+}

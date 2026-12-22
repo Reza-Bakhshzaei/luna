@@ -1,3 +1,25 @@
 <resources>
     <string name="app_name">Luna</string>
+    <string name="dashboard_greeting">Your wellness space</string>
+    <string name="dashboard_title">Hello, Luna</string>
+    <string name="dashboard_subtitle">Understand your cycle, understand yourself.</string>
+
+    <string name="cycle_overview">Cycle overview</string>
+    <string name="cycles_recorded">Recorded cycles</string>
+    <string name="luna_cycle_label">My cycle</string>
+    <string name="latest_period_start">Latest period started</string>
+
+    <string name="latest_cycle">Latest cycle record</string>
+    <string name="period_start">Start date</string>
+    <string name="period_end">End date</string>
+    <string name="not_recorded">Not recorded</string>
+
+    <string name="empty_cycle_title">Your journey starts here</string>
+    <string name="empty_cycle_description">You haven\'t recorded a period yet. Once you add your first cycle, your cycle information will appear here.</string>
+
+    <string name="error_invalid_date_range">The end date cannot be before the start date.</string>
+    <string name="error_invalid_flow_intensity">The flow intensity value is invalid.</string>
+    <string name="error_duplicate_start_date">A cycle with this start date already exists.</string>
+    <string name="error_record_not_found">The requested cycle record could not be found.</string>
+    <string name="error_unknown">Something went wrong. Please try again.</string>
 </resources>

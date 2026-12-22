@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">لونا</string>
+
+    <string name="dashboard_greeting">فضای سلامتی تو</string>
+    <string name="dashboard_title">سلام، لونا</string>
+    <string name="dashboard_subtitle">چرخه‌ات را بشناس، خودت را بهتر بشناس.</string>
+
+    <string name="cycle_overview">نمای کلی چرخه</string>
+    <string name="cycles_recorded">چرخه‌های ثبت‌شده</string>
+    <string name="luna_cycle_label">چرخه من</string>
+    <string name="latest_period_start">آخرین شروع قاعدگی</string>
+
+    <string name="latest_cycle">آخرین چرخه ثبت‌شده</string>
+    <string name="period_start">تاریخ شروع</string>
+    <string name="period_end">تاریخ پایان</string>
+    <string name="not_recorded">ثبت نشده</string>
+
+    <string name="empty_cycle_title">مسیر تو از اینجا شروع می‌شود</string>
+    <string name="empty_cycle_description">هنوز اطلاعاتی از قاعدگی ثبت نکرده‌ای. پس از ثبت اولین چرخه، اطلاعات آن را اینجا مشاهده خواهی کرد.</string>
+
+    <string name="error_invalid_date_range">تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد.</string>
+    <string name="error_invalid_flow_intensity">مقدار شدت خون‌ریزی معتبر نیست.</string>
+    <string name="error_duplicate_start_date">چرخه‌ای با این تاریخ شروع قبلاً ثبت شده است.</string>
+    <string name="error_record_not_found">اطلاعات چرخه موردنظر پیدا نشد.</string>
+    <string name="error_unknown">مشکلی رخ داد. لطفاً دوباره تلاش کن.</string>
+
+</resources>
