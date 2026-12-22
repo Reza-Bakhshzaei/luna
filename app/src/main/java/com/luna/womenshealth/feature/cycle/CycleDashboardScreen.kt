@@ -1,3 +1,4 @@
+
 package com.luna.womenshealth.feature.cycle
 
 import androidx.compose.foundation.background
@@ -6,18 +7,23 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,94 +31,177 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.luna.womenshealth.R
+import com.luna.womenshealth.data.local.entity.CycleRecord
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
 @Composable
 fun CycleDashboardScreen(
-    viewModel: CycleViewModel,
-    modifier: Modifier = Modifier
+    viewModel: CycleViewModel
 ) {
     val state by viewModel.uiState.collectAsState()
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    val latestCycle = state.cycles.firstOrNull()
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp)
+    val dateFormatter = DateTimeFormatter
+        .ofLocalizedDate(FormatStyle.MEDIUM)
+        .withLocale(Locale.getDefault())
+
+    val background = MaterialTheme.colorScheme.background
+    val primary = MaterialTheme.colorScheme.primary
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(background)
+            .verticalScroll(rememberScrollState())
+            .windowInsetsPadding(
+                WindowInsets.statusBars
+            )
+            .padding(horizontal = 20.dp)
+            .padding(top = 20.dp, bottom = 32.dp)
+    ) {
+
+        DashboardHeader()
+
+        Spacer(modifier = Modifier.height(28.dp))
+
+        CycleHeroCard(
+            cycleCount = state.cycles.size,
+            latestCycle = latestCycle,
+            dateFormatter = dateFormatter
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        SectionTitle(
+            title = stringResource(R.string.cycle_overview),
+            subtitle = stringResource(R.string.dashboard_overview_subtitle)
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            DashboardHeader()
+            OverviewMetricCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.cycles_recorded),
+                value = state.cycles.size.toString(),
+                description = stringResource(R.string.total_cycles_description),
+                accent = primary
+            )
 
-            if (state.isLoading) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(220.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    CircularProgressIndicator()
-                }
-            } else {
-                CycleOverviewCard(
-                    cycleCount = state.cycles.size,
-                    latestStartDate = state.cycles.firstOrNull()?.startDate?.format(
-                        DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                            .withLocale(Locale.getDefault())
-                    )
+            OverviewMetricCard(
+                modifier = Modifier.weight(1f),
+                title = stringResource(R.string.latest_period_start),
+                value = latestCycle?.startDate?.format(dateFormatter)
+                    ?: stringResource(R.string.not_recorded),
+                description = stringResource(R.string.last_record_description),
+                accent = MaterialTheme.colorScheme.tertiary
+            )
+        }
+
+        Spacer(modifier = Modifier.height(28.dp))
+
+        SectionTitle(
+            title = stringResource(R.string.latest_cycle),
+            subtitle = stringResource(R.string.latest_cycle_subtitle)
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        when {
+            state.isLoading -> {
+                LoadingCard()
+            }
+
+            latestCycle != null -> {
+                LatestCycleCard(
+                    cycle = latestCycle,
+                    dateFormatter = dateFormatter
                 )
+            }
 
-                if (state.cycles.isEmpty()) {
-                    EmptyCycleState()
-                } else {
-                    LatestCycleCard(
-                        startDate = state.cycles.first().startDate.format(
-                            DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                                .withLocale(Locale.getDefault())
-                        ),
-                        endDate = state.cycles.first().endDate?.format(
-                            DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
-                                .withLocale(Locale.getDefault())
-                        )
-                    )
-                }
-
-                state.error?.let { error ->
-                    ErrorCard(error = error)
-                }
+            else -> {
+                EmptyCycleState()
             }
         }
+
+        state.error?.let { error ->
+            Spacer(modifier = Modifier.height(16.dp))
+            ErrorCard(error = error)
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        PrivacyNote()
     }
 }
 
 @Composable
 private fun DashboardHeader() {
     Column(
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        modifier = Modifier.fillMaxWidth()
     ) {
-        Text(
-            text = stringResource(R.string.dashboard_greeting),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
+        Row(
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(42.dp)
+                    .clip(RoundedCornerShape(15.dp))
+                    .background(
+                        MaterialTheme.colorScheme.primaryContainer
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "L",
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 25.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Spacer(modifier = Modifier.width(10.dp))
+
+            Column {
+                Text(
+                    text = "LUNA",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 3.sp,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+
+                Text(
+                    text = stringResource(R.string.dashboard_greeting),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(22.dp))
 
         Text(
             text = stringResource(R.string.dashboard_title),
             style = MaterialTheme.typography.headlineLarge,
-            fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.onBackground
         )
+
+        Spacer(modifier = Modifier.height(6.dp))
 
         Text(
             text = stringResource(R.string.dashboard_subtitle),
@@ -123,126 +212,282 @@ private fun DashboardHeader() {
 }
 
 @Composable
-private fun CycleOverviewCard(
+private fun CycleHeroCard(
     cycleCount: Int,
-    latestStartDate: String?
+    latestCycle: CycleRecord?,
+    dateFormatter: DateTimeFormatter
 ) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer
-        )
-    ) {
-        Column(
-            modifier = Modifier.padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.cycle_overview),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onPrimaryContainer
+    val shape = RoundedCornerShape(28.dp)
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        Color(0xFF9272B9),
+                        Color(0xFFB58AB9),
+                        Color(0xFFD49AAE)
+                    )
+                )
             )
+            .padding(22.dp)
+    ) {
+        Column {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column {
+                    Text(
+                        text = stringResource(R.string.luna_cycle_label),
+                        color = Color.White.copy(alpha = 0.85f),
+                        style = MaterialTheme.typography.labelLarge
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Text(
+                        text = if (cycleCount > 0) {
+                            stringResource(R.string.cycle_data_available)
+                        } else {
+                            stringResource(R.string.cycle_not_started)
+                        },
+                        color = Color.White,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .size(62.dp)
+                        .clip(CircleShape)
+                        .background(Color.White.copy(alpha = 0.16f)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = "✿",
+                        fontSize = 35.sp,
+                        color = Color.White
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(26.dp))
+
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(Color.White.copy(alpha = 0.25f))
+            )
+
+            Spacer(modifier = Modifier.height(18.dp))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = cycleCount.toString(),
-                        style = MaterialTheme.typography.displayMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
-                    )
-
+                Column {
                     Text(
                         text = stringResource(R.string.cycles_recorded),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = Color.White.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.labelMedium
                     )
-                }
 
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.65f)
-                ) {
+                    Spacer(modifier = Modifier.height(4.dp))
+
                     Text(
-                        text = stringResource(R.string.luna_cycle_label),
-                        modifier = Modifier.padding(
-                            horizontal = 14.dp,
-                            vertical = 10.dp
-                        ),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurface
+                        text = cycleCount.toString(),
+                        color = Color.White,
+                        fontSize = 24.sp,
+                        fontWeight = FontWeight.Bold
                     )
                 }
-            }
 
-            if (latestStartDate != null) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                    horizontalAlignment = Alignment.End
                 ) {
                     Text(
                         text = stringResource(R.string.latest_period_start),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        color = Color.White.copy(alpha = 0.8f),
+                        style = MaterialTheme.typography.labelMedium
                     )
 
+                    Spacer(modifier = Modifier.height(4.dp))
+
                     Text(
-                        text = latestStartDate,
+                        text = latestCycle?.startDate?.format(dateFormatter)
+                            ?: stringResource(R.string.not_recorded),
+                        color = Color.White,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun SectionTitle(
+    title: String,
+    subtitle: String
+) {
+    Column {
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onBackground
+        )
+
+        Spacer(modifier = Modifier.height(3.dp))
+
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun OverviewMetricCard(
+    modifier: Modifier = Modifier,
+    title: String,
+    value: String,
+    description: String,
+    accent: Color
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(22.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 1.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(accent.copy(alpha = 0.13f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(10.dp)
+                        .clip(CircleShape)
+                        .background(accent)
+                )
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
+
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Spacer(modifier = Modifier.height(5.dp))
+
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }
 
 @Composable
 private fun LatestCycleCard(
-    startDate: String,
-    endDate: String?
+    cycle: CycleRecord,
+    dateFormatter: DateTimeFormatter
 ) {
     Card(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 1.dp
         )
     ) {
         Column(
-            modifier = Modifier.padding(20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
+            modifier = Modifier.padding(18.dp)
         ) {
-            Text(
-                text = stringResource(R.string.latest_cycle),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
+            InfoRow(
+                title = stringResource(R.string.period_start),
+                value = cycle.startDate.format(dateFormatter)
             )
 
-            InfoRow(
-                label = stringResource(R.string.period_start),
-                value = startDate
-            )
+            Spacer(modifier = Modifier.height(16.dp))
 
             InfoRow(
-                label = stringResource(R.string.period_end),
-                value = endDate ?: stringResource(R.string.not_recorded)
+                title = stringResource(R.string.period_end),
+                value = cycle.endDate?.format(dateFormatter)
+                    ?: stringResource(R.string.not_recorded)
             )
+
+            cycle.flowIntensity?.let { intensity ->
+                Spacer(modifier = Modifier.height(16.dp))
+
+                InfoRow(
+                    title = stringResource(R.string.flow_intensity),
+                    value = when (intensity) {
+                        1 -> stringResource(R.string.flow_light)
+                        2 -> stringResource(R.string.flow_medium)
+                        3 -> stringResource(R.string.flow_heavy)
+                        else -> stringResource(R.string.not_recorded)
+                    }
+                )
+            }
+
+            cycle.note?.takeIf { it.isNotBlank() }?.let { note ->
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Text(
+                    text = stringResource(R.string.cycle_note),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(5.dp))
+
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
         }
     }
 }
 
 @Composable
 private fun InfoRow(
-    label: String,
+    title: String,
     value: String
 ) {
     Row(
@@ -251,7 +496,7 @@ private fun InfoRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = label,
+            text = title,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -259,7 +504,8 @@ private fun InfoRow(
         Text(
             text = value,
             style = MaterialTheme.typography.bodyMedium,
-            fontWeight = FontWeight.Medium
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.onSurface
         )
     }
 }
@@ -270,18 +516,41 @@ private fun EmptyCycleState() {
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+            containerColor = MaterialTheme.colorScheme.primaryContainer
+                .copy(alpha = 0.55f)
         )
     ) {
         Column(
-            modifier = Modifier.padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            Box(
+                modifier = Modifier
+                    .size(62.dp)
+                    .clip(CircleShape)
+                    .background(
+                        MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "✿",
+                    fontSize = 32.sp,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             Text(
                 text = stringResource(R.string.empty_cycle_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold
+                style = MaterialTheme.typography.titleLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
+
+            Spacer(modifier = Modifier.height(8.dp))
 
             Text(
                 text = stringResource(R.string.empty_cycle_description),
@@ -289,6 +558,20 @@ private fun EmptyCycleState() {
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
+    }
+}
+
+@Composable
+private fun LoadingCard() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(150.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        CircularProgressIndicator(
+            color = MaterialTheme.colorScheme.primary
+        )
     }
 }
 
@@ -313,12 +596,10 @@ private fun ErrorCard(
             stringResource(R.string.error_unknown)
     }
 
-    Card(
+    Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.errorContainer
-        )
+        shape = RoundedCornerShape(16.dp),
+        color = MaterialTheme.colorScheme.errorContainer
     ) {
         Text(
             text = message,
@@ -327,4 +608,16 @@ private fun ErrorCard(
             style = MaterialTheme.typography.bodyMedium
         )
     }
+}
+
+@Composable
+private fun PrivacyNote() {
+    Text(
+        text = stringResource(R.string.dashboard_privacy_note),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 8.dp),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant
+    )
 }

@@ -26,4 +26,16 @@
     <string name="error_record_not_found">اطلاعات چرخه موردنظر پیدا نشد.</string>
     <string name="error_unknown">مشکلی رخ داد. لطفاً دوباره تلاش کن.</string>
 
+    <string name="dashboard_overview_subtitle">نگاهی کوتاه به مسیر سلامتی تو</string>
+    <string name="total_cycles_description">ذخیره‌شده در لونا</string>
+    <string name="last_record_description">آخرین اطلاعات ثبت‌شده</string>
+    <string name="latest_cycle_subtitle">اطلاعات آخرین قاعدگی ثبت‌شده</string>
+    <string name="cycle_data_available">مسیر چرخه تو</string>
+    <string name="cycle_not_started">از اینجا شروع کنیم</string>
+    <string name="flow_intensity">شدت خون‌ریزی</string>
+    <string name="flow_light">کم</string>
+    <string name="flow_medium">متوسط</string>
+    <string name="flow_heavy">زیاد</string>
+    <string name="cycle_note">یادداشت تو</string>
+    <string name="dashboard_privacy_note">اطلاعات چرخه تو به‌صورت محلی روی دستگاه ذخیره می‌شود.</string>
 </resources>

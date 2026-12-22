@@ -22,4 +22,17 @@
     <string name="error_duplicate_start_date">A cycle with this start date already exists.</string>
     <string name="error_record_not_found">The requested cycle record could not be found.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
+
+    <string name="dashboard_overview_subtitle" translatable="false">A little overview of your wellness journey</string>
+    <string name="total_cycles_description" translatable="false">Saved in Luna</string>
+    <string name="last_record_description" translatable="false">Most recent entry</string>
+    <string name="latest_cycle_subtitle" translatable="false">Your most recent period information</string>
+    <string name="cycle_data_available" translatable="false">Your cycle journey</string>
+    <string name="cycle_not_started" translatable="false">Let\'s get started</string>
+    <string name="flow_intensity" translatable="false">Flow intensity</string>
+    <string name="flow_light" translatable="false">Light</string>
+    <string name="flow_medium" translatable="false">Medium</string>
+    <string name="flow_heavy" translatable="false">Heavy</string>
+    <string name="cycle_note" translatable="false">Your note</string>
+    <string name="dashboard_privacy_note" translatable="false">Your cycle information is stored locally on your device.</string>
 </resources>
