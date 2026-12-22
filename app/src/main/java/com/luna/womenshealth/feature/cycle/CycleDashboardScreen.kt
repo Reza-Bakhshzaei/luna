@@ -43,6 +43,13 @@ import com.luna.womenshealth.data.local.entity.CycleRecord
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import androidx.compose.material3.Button
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.getValue
+import androidx.compose.material3.IconButton
+import com.luna.womenshealth.feature.settings.SettingsDialog
 
 @Composable
 fun CycleDashboardScreen(
@@ -50,7 +57,15 @@ fun CycleDashboardScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
 
+    var showSettingsDialog by remember {
+        mutableStateOf(false)
+    }
+
     val latestCycle = state.cycles.firstOrNull()
+
+    var showAddCycleDialog by remember {
+        mutableStateOf(false)
+    }
 
     val dateFormatter = DateTimeFormatter
         .ofLocalizedDate(FormatStyle.MEDIUM)
@@ -71,7 +86,11 @@ fun CycleDashboardScreen(
             .padding(top = 20.dp, bottom = 32.dp)
     ) {
 
-        DashboardHeader()
+        DashboardHeader(
+            onSettingsClick = {
+                showSettingsDialog = true
+            }
+        )
 
         Spacer(modifier = Modifier.height(28.dp))
 
@@ -80,6 +99,24 @@ fun CycleDashboardScreen(
             latestCycle = latestCycle,
             dateFormatter = dateFormatter
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Button(
+            onClick = {
+                viewModel.clearError()
+                showAddCycleDialog = true
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(54.dp),
+            shape = RoundedCornerShape(18.dp)
+        ) {
+            Text(
+                text = stringResource(R.string.add_period),
+                style = MaterialTheme.typography.titleMedium
+            )
+        }
 
         Spacer(modifier = Modifier.height(20.dp))
 
@@ -147,10 +184,27 @@ fun CycleDashboardScreen(
 
         PrivacyNote()
     }
+    if (showAddCycleDialog) {
+        AddCycleDialog(
+            viewModel = viewModel,
+            onDismiss = {
+                showAddCycleDialog = false
+            }
+        )
+    }
+    if (showSettingsDialog) {
+        SettingsDialog(
+            onDismiss = {
+                showSettingsDialog = false
+            }
+        )
+    }
 }
 
 @Composable
-private fun DashboardHeader() {
+private fun DashboardHeader(
+    onSettingsClick: () -> Unit
+) {
     Column(
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -188,6 +242,17 @@ private fun DashboardHeader() {
                 Text(
                     text = stringResource(R.string.dashboard_greeting),
                     style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            Spacer(modifier = Modifier.weight(1f))
+
+            IconButton(
+                onClick = onSettingsClick
+            ) {
+                Text(
+                    text = "⚙",
+                    fontSize = 23.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }

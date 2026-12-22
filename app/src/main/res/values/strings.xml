@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="app_name">Luna</string>
     <string name="dashboard_greeting">Your wellness space</string>
     <string name="dashboard_title">Hello, Luna</string>
@@ -35,4 +35,28 @@
     <string name="flow_heavy" translatable="false">Heavy</string>
     <string name="cycle_note" translatable="false">Your note</string>
     <string name="dashboard_privacy_note" translatable="false">Your cycle information is stored locally on your device.</string>
+
+    <string name="add_period" translatable="false">Add period</string>
+    <string name="add_period_title" translatable="false">Add period</string>
+    <string name="add_period_description" translatable="false">Record your period details to keep your cycle history up to date.</string>
+    <string name="start_date_label" translatable="false">Start date</string>
+    <string name="end_date_label" translatable="false">End date</string>
+    <string name="period_has_ended" translatable="false">Period has ended</string>
+    <string name="change_date" translatable="false">Change</string>
+    <string name="select_date" translatable="false">Select</string>
+    <string name="cancel" translatable="false">Cancel</string>
+    <string name="flow_intensity_label" translatable="false">Flow intensity</string>
+    <string name="note_optional" translatable="false">Note (optional)</string>
+    <string name="note_hint" translatable="false">How are you feeling?</string>
+    <string name="save_period" translatable="false">Save period</string>
+    <string name="saving" translatable="false">Saving...</string>
+
+    <string name="settings" translatable="false">Settings</string>
+    <string name="settings_title" translatable="false">Preferences</string>
+    <string name="settings_subtitle" translatable="false">Make Luna feel like yours.</string>
+    <string name="language" translatable="false">App language</string>
+    <string name="language_description" translatable="false">Choose the language used throughout Luna.</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_persian" translatable="false">Persian</string>
+    <string name="language_changed" translatable="false">Language updated</string>
 </resources>

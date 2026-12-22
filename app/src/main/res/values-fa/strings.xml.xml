@@ -38,4 +38,28 @@
     <string name="flow_heavy">زیاد</string>
     <string name="cycle_note">یادداشت تو</string>
     <string name="dashboard_privacy_note">اطلاعات چرخه تو به‌صورت محلی روی دستگاه ذخیره می‌شود.</string>
+
+    <string name="add_period">ثبت قاعدگی</string>
+    <string name="add_period_title">ثبت قاعدگی</string>
+    <string name="add_period_description">اطلاعات قاعدگی خود را ثبت کن تا تاریخچه چرخه‌ات کامل شود.</string>
+    <string name="start_date_label">تاریخ شروع</string>
+    <string name="end_date_label">تاریخ پایان</string>
+    <string name="period_has_ended">قاعدگی به پایان رسیده است</string>
+    <string name="change_date">تغییر</string>
+    <string name="select_date">انتخاب</string>
+    <string name="cancel">انصراف</string>
+    <string name="flow_intensity_label">شدت خون‌ریزی</string>
+    <string name="note_optional">یادداشت (اختیاری)</string>
+    <string name="note_hint">امروز چه احساسی داری؟</string>
+    <string name="save_period">ذخیره قاعدگی</string>
+    <string name="saving">در حال ذخیره...</string>
+
+    <string name="settings">تنظیمات</string>
+    <string name="settings_title">تنظیمات لونا</string>
+    <string name="settings_subtitle">لونا را مطابق سلیقه خودت تنظیم کن.</string>
+    <string name="language">زبان برنامه</string>
+    <string name="language_description">زبان مورد استفاده در تمام بخش‌های لونا را انتخاب کن.</string>
+    <string name="language_english">English</string>
+    <string name="language_persian">فارسی</string>
+    <string name="language_changed">زبان برنامه تغییر کرد</string>
 </resources>
