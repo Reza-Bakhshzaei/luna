@@ -30,12 +30,19 @@ import com.luna.womenshealth.feature.cycle.CycleViewModel
 import com.luna.womenshealth.feature.dailylog.DailyLogScreen
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
 import com.luna.womenshealth.feature.settings.LunaSettingsScreen
+import com.luna.womenshealth.core.preferences.LunaThemeMode
+import com.luna.womenshealth.feature.insights.LunaInsightsScreen
+
 
 @Composable
 fun LunaNavHost(
     cycleViewModel: CycleViewModel,
     dailyLogViewModel: DailyLogViewModel,
-    language: String
+    language: String,
+    userName: String,
+    themeMode: LunaThemeMode,
+    onUserNameChange: (String) -> Unit,
+    onThemeModeChange: (LunaThemeMode) -> Unit
 ) {
     val navController = rememberNavController()
 
@@ -56,7 +63,13 @@ fun LunaNavHost(
             composable(LunaDestination.Home.route) {
                 CycleDashboardScreen(
                     viewModel = cycleViewModel,
-                    dailyLogViewModel = dailyLogViewModel
+                    dailyLogViewModel = dailyLogViewModel,
+                    userName = userName,
+                    onOpenSettings = {
+                        navController.navigate(LunaDestination.Settings.route) {
+                            launchSingleTop = true
+                        }
+                    }
                 )
             }
 
@@ -78,7 +91,7 @@ fun LunaNavHost(
                 )
             }
 
-            composable(LunaDestination.Insights.route) {
+            composable("insights") {
                 LunaInsightsScreen(
                     cycleViewModel = cycleViewModel,
                     language = language
@@ -86,7 +99,12 @@ fun LunaNavHost(
             }
 
             composable(LunaDestination.Settings.route) {
-                LunaSettingsScreen()
+                LunaSettingsScreen(
+                    userName = userName,
+                    themeMode = themeMode,
+                    onUserNameChange = onUserNameChange,
+                    onThemeModeChange = onThemeModeChange
+                )
             }
         }
     }

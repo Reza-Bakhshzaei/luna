@@ -215,4 +215,27 @@
     <string name="nav_settings" translatable="false">Settings</string>
     <string name="insights_screen_subtitle" translatable="false">Explore your cycle patterns and predictions.</string>
 
+    <string name="profile_title" translatable="false">Personal profile</string>
+    <string name="profile_description" translatable="false">Personalize your Luna experience.</string>
+    <string name="profile_name_label" translatable="false">Your name</string>
+    <string name="profile_name_hint" translatable="false">Enter your name</string>
+
+    <string name="appearance_title" translatable="false">Appearance</string>
+    <string name="appearance_description" translatable="false">Choose how Luna looks on your device.</string>
+    <string name="theme_system" translatable="false">System default</string>
+    <string name="theme_light" translatable="false">Light mode</string>
+    <string name="theme_dark" translatable="false">Dark mode</string>
+
+    <string name="dashboard_title_named" translatable="false">Hello, %1$s</string>
+
+    <string name="insights_title" translatable="false">Your Insights</string>
+    <string name="insights_subtitle" translatable="false">Understand your cycle and discover patterns over time.</string>
+
+    <string name="insights_prediction_section" translatable="false">Cycle Prediction</string>
+    <string name="insights_prediction_description" translatable="false">Your upcoming cycle and fertility estimates.</string>
+
+    <string name="insights_statistics_section" translatable="false">Cycle Statistics</string>
+    <string name="insights_statistics_description" translatable="false">Patterns calculated from your recorded cycles.</string>
+
+
 </resources>

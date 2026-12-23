@@ -217,4 +217,26 @@
     <string name="nav_insights">بینش‌ها</string>
     <string name="nav_settings">تنظیمات</string>
     <string name="insights_screen_subtitle">الگوها و پیش‌بینی‌های چرخه خود را بررسی کن.</string>
+
+    <string name="profile_title">پروفایل شخصی</string>
+    <string name="profile_description">تجربه Luna را مطابق سلیقه خودت شخصی‌سازی کن.</string>
+    <string name="profile_name_label">نام شما</string>
+    <string name="profile_name_hint">نام خود را وارد کنید</string>
+
+    <string name="appearance_title">ظاهر برنامه</string>
+    <string name="appearance_description">نحوه نمایش Luna را انتخاب کن.</string>
+    <string name="theme_system">مطابق تنظیمات دستگاه</string>
+    <string name="theme_light">حالت روشن</string>
+    <string name="theme_dark">حالت تاریک</string>
+
+    <string name="dashboard_title_named">سلام، %1$s</string>
+
+    <string name="insights_title">تحلیل چرخه</string>
+    <string name="insights_subtitle">چرخه خود را بهتر بشناس و الگوهای آن را در طول زمان بررسی کن.</string>
+
+    <string name="insights_prediction_section">پیش‌بینی چرخه</string>
+    <string name="insights_prediction_description">برآورد چرخه بعدی و بازه باروری شما.</string>
+
+    <string name="insights_statistics_section">آمار چرخه</string>
+    <string name="insights_statistics_description">الگوهای محاسبه‌شده بر اساس چرخه‌های ثبت‌شده.</string>
 </resources>

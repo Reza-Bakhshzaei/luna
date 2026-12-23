@@ -9,13 +9,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,10 +32,22 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.luna.womenshealth.R
 import com.luna.womenshealth.core.localization.AppLanguage
+import com.luna.womenshealth.core.preferences.LunaThemeMode
+import androidx.compose.foundation.layout.ColumnScope
+
 
 @Composable
-fun LunaSettingsScreen() {
+fun LunaSettingsScreen(
+    userName: String,
+    themeMode: LunaThemeMode,
+    onUserNameChange: (String) -> Unit,
+    onThemeModeChange: (LunaThemeMode) -> Unit
+) {
     val context = LocalContext.current
+
+    var nameDraft by remember(userName) {
+        mutableStateOf(userName)
+    }
 
     var selectedLanguage by remember {
         mutableStateOf(AppLanguage.getLanguage(context))
@@ -41,6 +56,7 @@ fun LunaSettingsScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp, vertical = 24.dp)
     ) {
         Text(
@@ -58,72 +74,160 @@ fun LunaSettingsScreen() {
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(24.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
-            )
+        // Profile
+
+        SettingsSectionCard(
+            title = stringResource(R.string.profile_title),
+            description = stringResource(R.string.profile_description)
         ) {
-            Column(
-                modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+            OutlinedTextField(
+                value = nameDraft,
+                onValueChange = { nameDraft = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = {
+                    Text(stringResource(R.string.profile_name_label))
+                },
+                placeholder = {
+                    Text(stringResource(R.string.profile_name_hint))
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(16.dp)
+            )
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            Button(
+                onClick = {
+                    onUserNameChange(nameDraft.trim())
+                },
+                modifier = Modifier.align(Alignment.End)
             ) {
-                Text(
-                    text = stringResource(R.string.language),
-                    style = MaterialTheme.typography.titleLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-
-                Text(
-                    text = stringResource(R.string.language_description),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                LanguageSettingOption(
-                    title = stringResource(R.string.language_persian),
-                    selected = selectedLanguage == AppLanguage.PERSIAN,
-                    onClick = {
-                        selectedLanguage = AppLanguage.PERSIAN
-                    }
-                )
-
-                LanguageSettingOption(
-                    title = stringResource(R.string.language_english),
-                    selected = selectedLanguage == AppLanguage.ENGLISH,
-                    onClick = {
-                        selectedLanguage = AppLanguage.ENGLISH
-                    }
-                )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                TextButton(
-                    onClick = {
-                        AppLanguage.setLanguage(
-                            context,
-                            selectedLanguage
-                        )
-
-                        (context as? Activity)?.recreate()
-                    },
-                    modifier = Modifier.align(Alignment.End)
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_save)
-                    )
-                }
+                Text(stringResource(R.string.settings_save))
             }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        // Appearance
+
+        SettingsSectionCard(
+            title = stringResource(R.string.appearance_title),
+            description = stringResource(R.string.appearance_description)
+        ) {
+            ThemeOption(
+                title = stringResource(R.string.theme_system),
+                selected = themeMode == LunaThemeMode.SYSTEM,
+                onClick = {
+                    onThemeModeChange(LunaThemeMode.SYSTEM)
+                }
+            )
+
+            ThemeOption(
+                title = stringResource(R.string.theme_light),
+                selected = themeMode == LunaThemeMode.LIGHT,
+                onClick = {
+                    onThemeModeChange(LunaThemeMode.LIGHT)
+                }
+            )
+
+            ThemeOption(
+                title = stringResource(R.string.theme_dark),
+                selected = themeMode == LunaThemeMode.DARK,
+                onClick = {
+                    onThemeModeChange(LunaThemeMode.DARK)
+                }
+            )
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        // Language
+
+        SettingsSectionCard(
+            title = stringResource(R.string.language),
+            description = stringResource(R.string.language_description)
+        ) {
+            ThemeOption(
+                title = stringResource(R.string.language_persian),
+                selected = selectedLanguage == AppLanguage.PERSIAN,
+                onClick = {
+                    selectedLanguage = AppLanguage.PERSIAN
+                }
+            )
+
+            ThemeOption(
+                title = stringResource(R.string.language_english),
+                selected = selectedLanguage == AppLanguage.ENGLISH,
+                onClick = {
+                    selectedLanguage = AppLanguage.ENGLISH
+                }
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Button(
+                onClick = {
+                    AppLanguage.setLanguage(
+                        context,
+                        selectedLanguage
+                    )
+
+                    (context as? Activity)?.recreate()
+                },
+                modifier = Modifier.align(Alignment.End)
+            ) {
+                Text(stringResource(R.string.settings_save))
+            }
+        }
+
+        Spacer(modifier = Modifier.height(28.dp))
+    }
+}
+
+@Composable
+private fun SettingsSectionCard(
+    title: String,
+    description: String,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(24.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 1.dp
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(20.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+
+            Text(
+                text = description,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            Spacer(modifier = Modifier.height(6.dp))
+
+            content()
         }
     }
 }
 
 @Composable
-private fun LanguageSettingOption(
+private fun ThemeOption(
     title: String,
     selected: Boolean,
     onClick: () -> Unit

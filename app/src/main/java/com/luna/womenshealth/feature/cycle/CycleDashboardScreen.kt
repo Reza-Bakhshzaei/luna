@@ -49,18 +49,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.IconButton
-import com.luna.womenshealth.feature.settings.SettingsDialog
 import androidx.activity.compose.BackHandler
 import androidx.compose.material3.TextButton
 import com.luna.womenshealth.core.localization.LunaJalaliCalendar.toPersianDigits
 import com.luna.womenshealth.feature.dailylog.DailyLogScreen
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
-import org.intellij.lang.annotations.Language
 
 @Composable
 fun CycleDashboardScreen(
     viewModel: CycleViewModel,
-    dailyLogViewModel: DailyLogViewModel
+    dailyLogViewModel: DailyLogViewModel,
+    userName: String = "",
+    onOpenSettings: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
@@ -105,9 +105,6 @@ fun CycleDashboardScreen(
         return
     }
 
-    var showSettingsDialog by remember {
-        mutableStateOf(false)
-    }
 
     val sortedCycles = state.cycles.sortedByDescending { it.startDate }
     val latestCycle = sortedCycles.firstOrNull()
@@ -149,9 +146,8 @@ fun CycleDashboardScreen(
     ) {
 
         DashboardHeader(
-            onSettingsClick = {
-                showSettingsDialog = true
-            }
+            userName = userName,
+            onSettingsClick = onOpenSettings
         )
 
         Spacer(modifier = Modifier.height(28.dp))
@@ -364,17 +360,11 @@ fun CycleDashboardScreen(
         )
     }
 
-    if (showSettingsDialog) {
-        SettingsDialog(
-            onDismiss = {
-                showSettingsDialog = false
-            }
-        )
-    }
 }
 
 @Composable
 private fun DashboardHeader(
+    userName: String,
     onSettingsClick: () -> Unit
 ) {
     Column(
@@ -417,23 +407,19 @@ private fun DashboardHeader(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
-            Spacer(modifier = Modifier.weight(1f))
-
-            IconButton(
-                onClick = onSettingsClick
-            ) {
-                Text(
-                    text = "⚙",
-                    fontSize = 23.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
         }
 
         Spacer(modifier = Modifier.height(22.dp))
 
         Text(
-            text = stringResource(R.string.dashboard_title),
+            text = if (userName.isBlank()) {
+                stringResource(R.string.dashboard_title)
+            } else {
+                stringResource(
+                    R.string.dashboard_title_named,
+                    userName
+                )
+            },
             style = MaterialTheme.typography.headlineLarge,
             color = MaterialTheme.colorScheme.onBackground
         )
