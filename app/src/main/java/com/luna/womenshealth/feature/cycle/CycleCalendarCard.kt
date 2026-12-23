@@ -271,7 +271,7 @@ fun CycleCalendarCard(
                                 kind = kind,
                                 isSelected = date == selectedDate,
                                 isToday = date == today,
-                                isEnabled = !date.isAfter(today),
+                                isEnabled = true,
                                 hasDailyLog = date in dailyLogDates,
                                 onClick = {
                                     selectedDate = date

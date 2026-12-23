@@ -237,5 +237,25 @@
     <string name="insights_statistics_section" translatable="false">Cycle Statistics</string>
     <string name="insights_statistics_description" translatable="false">Patterns calculated from your recorded cycles.</string>
 
+    <string name="daily_log_history_title" translatable="false">Recent Entries</string>
+    <string name="daily_log_history_subtitle" translatable="false">Your latest daily health records.</string>
+    <string name="daily_log_history_empty" translatable="false">No daily records yet. Your saved entries will appear here.</string>
+    <string name="daily_log_history_summary" translatable="false">%1$d symptoms recorded</string>
+
+    <string name="daily_log_calendar_title" translatable="false">Journal Calendar</string>
+    <string name="daily_log_calendar_subtitle" translatable="false">Explore your daily records by date.</string>
+    <string name="daily_log_calendar_has_entry" translatable="false">Saved journal entry</string>
+
+
+    <string name="daily_insights_title" translatable="false">Daily Health Insights</string>
+    <string name="daily_insights_period" translatable="false">Based on your last 30 days</string>
+    <string name="daily_insights_logged_days" translatable="false">Days logged</string>
+    <string name="daily_insights_days_value" translatable="false">%1$d days</string>
+    <string name="daily_insights_average_energy" translatable="false">Average energy</string>
+    <string name="daily_insights_average_sleep" translatable="false">Average sleep quality</string>
+    <string name="daily_insights_rating_value" translatable="false">%1$d out of 5</string>
+    <string name="daily_insights_no_data" translatable="false">Not enough data</string>
+    <string name="daily_insights_symptoms_title" translatable="false">Most frequently logged symptoms</string>
+    <string name="daily_insights_no_symptoms" translatable="false">No symptoms have been recorded during this period.</string>
 
 </resources>

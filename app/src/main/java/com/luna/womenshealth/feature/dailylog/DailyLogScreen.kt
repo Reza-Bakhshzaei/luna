@@ -3,7 +3,6 @@ package com.luna.womenshealth.feature.dailylog
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -39,8 +38,9 @@ import androidx.compose.ui.unit.dp
 import com.luna.womenshealth.R
 import com.luna.womenshealth.core.localization.LunaDateFormatter
 import com.luna.womenshealth.feature.cycle.LunaDatePickerDialog
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.text.style.TextOverflow
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DailyLogScreen(
     viewModel: DailyLogViewModel,
@@ -121,6 +121,98 @@ fun DailyLogScreen(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+        }
+
+        LogSection(
+            title = stringResource(R.string.daily_log_calendar_title),
+            subtitle = stringResource(R.string.daily_log_calendar_subtitle)
+        ) {
+            DailyLogCalendar(
+                selectedDate = state.selectedDate,
+                loggedDates = state.dailyLogs.map { it.date }.toSet(),
+                language = language,
+                onDateSelected = { date ->
+                    viewModel.selectDate(date)
+                }
+            )
+        }
+
+        // Daily history
+        LogSection(
+            title = stringResource(R.string.daily_log_history_title),
+            subtitle = stringResource(R.string.daily_log_history_subtitle)
+        ) {
+            if (state.dailyLogs.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.daily_log_history_empty),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            } else {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    state.dailyLogs
+                        .sortedByDescending { it.date }
+                        .take(10)
+                        .forEach { log ->
+
+                            val isSelected = log.date == state.selectedDate
+
+                            Card(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clickable {
+                                        viewModel.selectDate(log.date)
+                                    },
+                                colors = CardDefaults.cardColors(
+                                    containerColor = if (isSelected) {
+                                        MaterialTheme.colorScheme.primaryContainer
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceVariant
+                                    }
+                                )
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    Text(
+                                        text = LunaDateFormatter.format(
+                                            log.date,
+                                            language
+                                        ),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+
+                                    val symptomCount = log.symptoms
+                                        .split(",")
+                                        .count { it.isNotBlank() }
+
+                                    Text(
+                                        text = stringResource(
+                                            R.string.daily_log_history_summary,
+                                            symptomCount
+                                        ),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    )
+
+                                    if (!log.note.isNullOrBlank()) {
+                                        Text(
+                                            text = log.note,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                }
+            }
         }
 
         // Date selection

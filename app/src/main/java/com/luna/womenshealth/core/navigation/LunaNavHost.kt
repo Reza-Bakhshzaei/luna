@@ -1,6 +1,6 @@
+
 package com.luna.womenshealth.core.navigation
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,22 +17,21 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.luna.womenshealth.R
+import com.luna.womenshealth.core.preferences.LunaThemeMode
 import com.luna.womenshealth.data.local.entity.DailyLog
 import com.luna.womenshealth.feature.cycle.CycleCalendarCard
 import com.luna.womenshealth.feature.cycle.CycleDashboardScreen
-import com.luna.womenshealth.feature.cycle.CycleStatisticsCard
 import com.luna.womenshealth.feature.cycle.CyclePredictionCard
+import com.luna.womenshealth.feature.cycle.CycleStatisticsCard
 import com.luna.womenshealth.feature.cycle.CycleViewModel
 import com.luna.womenshealth.feature.dailylog.DailyLogScreen
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
 import com.luna.womenshealth.feature.settings.LunaSettingsScreen
-import com.luna.womenshealth.core.preferences.LunaThemeMode
-import com.luna.womenshealth.feature.insights.LunaInsightsScreen
-
 
 @Composable
 fun LunaNavHost(
@@ -66,9 +65,9 @@ fun LunaNavHost(
                     dailyLogViewModel = dailyLogViewModel,
                     userName = userName,
                     onOpenSettings = {
-                        navController.navigate(LunaDestination.Settings.route) {
-                            launchSingleTop = true
-                        }
+                        navController.navigateToSingleTop(
+                            LunaDestination.Settings.route
+                        )
                     }
                 )
             }
@@ -79,7 +78,9 @@ fun LunaNavHost(
                     dailyLogViewModel = dailyLogViewModel,
                     language = language,
                     onOpenJournal = {
-                        navController.navigate(LunaDestination.Journal.route)
+                        navController.navigateToSingleTop(
+                            LunaDestination.Journal.route
+                        )
                     }
                 )
             }
@@ -91,9 +92,10 @@ fun LunaNavHost(
                 )
             }
 
-            composable("insights") {
+            composable(LunaDestination.Insights.route) {
                 LunaInsightsScreen(
                     cycleViewModel = cycleViewModel,
+                    dailyLogViewModel = dailyLogViewModel,
                     language = language
                 )
             }
@@ -139,6 +141,7 @@ private fun LunaCalendarScreen(
                 dailyLogViewModel.selectDate(date)
             },
             onOpenDailyLog = { date ->
+                // Select the requested date before opening Journal.
                 dailyLogViewModel.selectDate(date)
                 onOpenJournal()
             }
@@ -148,12 +151,15 @@ private fun LunaCalendarScreen(
     }
 }
 
+
 @Composable
 private fun LunaInsightsScreen(
     cycleViewModel: CycleViewModel,
+    dailyLogViewModel: DailyLogViewModel,
     language: String
 ) {
-    val state by cycleViewModel.uiState.collectAsState()
+    val cycleState by cycleViewModel.uiState.collectAsState()
+    val dailyLogState by dailyLogViewModel.uiState.collectAsState()
 
     Column(
         modifier = Modifier
@@ -178,17 +184,30 @@ private fun LunaInsightsScreen(
         Spacer(modifier = Modifier.height(20.dp))
 
         CyclePredictionCard(
-            cycles = state.cycles,
+            cycles = cycleState.cycles,
             language = language
         )
 
         Spacer(modifier = Modifier.height(20.dp))
 
         CycleStatisticsCard(
-            cycles = state.cycles,
+            cycles = cycleState.cycles,
             language = language
         )
 
+        Spacer(modifier = Modifier.height(20.dp))
+
+        com.luna.womenshealth.feature.insights.DailyLogInsightsCard(
+            dailyLogs = dailyLogState.dailyLogs
+        )
+
         Spacer(modifier = Modifier.height(24.dp))
+    }
+}
+
+
+private fun NavHostController.navigateToSingleTop(route: String) {
+    navigate(route) {
+        launchSingleTop = true
     }
 }

@@ -239,4 +239,26 @@
 
     <string name="insights_statistics_section">آمار چرخه</string>
     <string name="insights_statistics_description">الگوهای محاسبه‌شده بر اساس چرخه‌های ثبت‌شده.</string>
+
+    <string name="daily_log_history_title">گزارش‌های اخیر</string>
+    <string name="daily_log_history_subtitle">آخرین اطلاعات ثبت‌شده روزانه شما.</string>
+    <string name="daily_log_history_empty">هنوز گزارشی ثبت نشده است. گزارش‌های ذخیره‌شده اینجا نمایش داده می‌شوند.</string>
+    <string name="daily_log_history_summary">%1$d علامت ثبت‌شده</string>
+
+    <string name="daily_log_calendar_title">تقویم گزارش‌ها</string>
+    <string name="daily_log_calendar_subtitle">گزارش‌های روزانه خود را بر اساس تاریخ مرور کن.</string>
+    <string name="daily_log_calendar_has_entry">دارای گزارش ثبت‌شده</string>
+
+
+    <string name="daily_insights_title">تحلیل وضعیت روزانه</string>
+    <string name="daily_insights_period">بر اساس اطلاعات ۳۰ روز گذشته</string>
+    <string name="daily_insights_logged_days">روزهای ثبت‌شده</string>
+    <string name="daily_insights_days_value">%1$d روز</string>
+    <string name="daily_insights_average_energy">میانگین سطح انرژی</string>
+    <string name="daily_insights_average_sleep">میانگین کیفیت خواب</string>
+    <string name="daily_insights_rating_value">%1$d از ۵</string>
+    <string name="daily_insights_no_data">اطلاعات کافی نیست</string>
+    <string name="daily_insights_symptoms_title">علائم پرتکرار</string>
+    <string name="daily_insights_no_symptoms">در این بازه علامتی ثبت نشده است.</string>
+
 </resources>
