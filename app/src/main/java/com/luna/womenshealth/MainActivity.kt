@@ -1,13 +1,13 @@
 package com.luna.womenshealth
 
-import android.os.Bundle
 import android.content.Context
+import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.ViewModelProvider
 import com.luna.womenshealth.core.localization.AppLanguage
-import com.luna.womenshealth.feature.cycle.CycleDashboardScreen
+import com.luna.womenshealth.core.navigation.LunaNavHost
 import com.luna.womenshealth.feature.cycle.CycleViewModel
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
 import com.luna.womenshealth.ui.theme.LunaTheme
@@ -20,7 +20,9 @@ class MainActivity : ComponentActivity() {
     private lateinit var dailyLogViewModel: DailyLogViewModel
 
     override fun attachBaseContext(newBase: Context) {
-        super.attachBaseContext(AppLanguage.wrap(newBase))
+        super.attachBaseContext(
+            AppLanguage.wrap(newBase)
+        )
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,9 +38,10 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             LunaTheme {
-                CycleDashboardScreen(
-                    viewModel = cycleViewModel,
-                    dailyLogViewModel = dailyLogViewModel
+                LunaNavHost(
+                    cycleViewModel = cycleViewModel,
+                    dailyLogViewModel = dailyLogViewModel,
+                    language = AppLanguage.getLanguage(this)
                 )
             }
         }

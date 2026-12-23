@@ -208,5 +208,11 @@
     <string name="statistics_confidence_good" translatable="false">Good data</string>
     <string name="statistics_disclaimer" translatable="false">Statistics are based on recorded cycles and are not a medical diagnosis or a guarantee of future cycle dates.</string>
 
+    <string name="nav_home" translatable="false">Home</string>
+    <string name="nav_calendar" translatable="false">Calendar</string>
+    <string name="nav_journal" translatable="false">Journal</string>
+    <string name="nav_insights" translatable="false">Insights</string>
+    <string name="nav_settings" translatable="false">Settings</string>
+    <string name="insights_screen_subtitle" translatable="false">Explore your cycle patterns and predictions.</string>
 
 </resources>
