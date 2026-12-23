@@ -62,4 +62,128 @@
     <string name="language_english">English</string>
     <string name="language_persian">فارسی</string>
     <string name="language_changed">زبان برنامه تغییر کرد</string>
+    <string name="settings_save">ذخیره</string>
+
+    <string name="cycle_history_title">سوابق چرخه‌ها</string>
+    <string name="cycle_history_subtitle">چرخه‌های قاعدگی ثبت‌شده قبلی</string>
+    <string name="no_previous_cycles">هنوز چرخه قاعدگی قبلی ثبت نشده است.</string>
+
+    <string name="edit_period_title">ویرایش چرخه قاعدگی</string>
+    <string name="edit_period_description">اطلاعات چرخه ثبت‌شده را ویرایش کنید.</string>
+    <string name="update_period">ذخیره تغییرات</string>
+
+    <string name="cycle_details_title">جزئیات چرخه قاعدگی</string>
+    <string name="period_start_date">تاریخ شروع</string>
+    <string name="period_end_date">تاریخ پایان</string>
+    <string name="period_not_finished">هنوز ادامه دارد</string>
+    <string name="not_specified">مشخص نشده</string>
+    <string name="edit_period">ویرایش</string>
+    <string name="delete_period">حذف چرخه</string>
+    <string name="delete_period_title">حذف چرخه قاعدگی</string>
+    <string name="delete_period_confirmation">آیا از حذف این چرخه مطمئن هستید؟ این عملیات قابل بازگشت نیست.</string>
+    <string name="close">بستن</string>
+
+    <string name="error_minimum_gap_not_met">باید حداقل ۱۴ روز کامل بین پایان یک دوره و شروع دوره بعدی فاصله باشد.</string>
+
+    <string name="prediction_title">پیش‌بینی چرخه</string>
+    <string name="prediction_subtitle">تخمین بر اساس سوابق ثبت‌شده قاعدگی</string>
+    <string name="prediction_need_more_data">برای محاسبه پیش‌بینی شخصی، حداقل دو قاعدگی ثبت کن و تاریخ پایان دوره قبلی را نیز مشخص کن.</string>
+    <string name="prediction_default_duration">مدت پیش‌فرض قاعدگی: %1$d روز</string>
+    <string name="predicted_next_period">قاعدگی بعدی</string>
+    <string name="predicted_period_end">پایان تخمینی قاعدگی</string>
+    <string name="predicted_ovulation">تخمک‌گذاری تخمینی</string>
+    <string name="predicted_fertile_window">بازه باروری</string>
+    <string name="predicted_date_range">%1$s تا %2$s</string>
+    <string name="days_until_next_period">%1$d روز تا قاعدگی بعدی</string>
+    <string name="predicted_period_today">قاعدگی بعدی احتمالاً امروز شروع می‌شود</string>
+    <string name="predicted_period_passed">تاریخ تخمینی سپری شده است</string>
+    <string name="prediction_confidence_moderate">میزان اطمینان تخمین: متوسط</string>
+    <string name="prediction_confidence_low">میزان اطمینان تخمین: کم</string>
+    <string name="prediction_confidence_insufficient">سوابق کافی برای پیش‌بینی وجود ندارد</string>
+    <string name="prediction_disclaimer">این تاریخ‌ها تخمینی هستند و جایگزین توصیه پزشکی یا روش مطمئن پیشگیری از بارداری نیستند.</string>
+
+
+    <string name="calendar_title">تقویم چرخه</string>
+    <string name="calendar_subtitle">مشاهده سوابق و پیش‌بینی روزهای آینده</string>
+    <string name="calendar_previous_month">ماه قبل</string>
+    <string name="calendar_next_month">ماه بعد</string>
+
+    <string name="calendar_mon">دوشنبه</string>
+    <string name="calendar_tue">سه‌شنبه</string>
+    <string name="calendar_wed">چهارشنبه</string>
+    <string name="calendar_thu">پنجشنبه</string>
+    <string name="calendar_fri">جمعه</string>
+    <string name="calendar_sat">شنبه</string>
+    <string name="calendar_sun">یکشنبه</string>
+
+    <string name="calendar_legend_period">قاعدگی ثبت‌شده</string>
+    <string name="calendar_legend_predicted">قاعدگی پیش‌بینی‌شده</string>
+    <string name="calendar_legend_fertile">بازه باروری</string>
+    <string name="calendar_legend_ovulation">تخمک‌گذاری</string>
+
+    <string name="calendar_status_period">این روز بخشی از قاعدگی ثبت‌شده است.</string>
+    <string name="calendar_status_predicted">این روز در بازه قاعدگی تخمینی قرار دارد.</string>
+    <string name="calendar_status_fertile">این روز در بازه احتمالی باروری قرار دارد.</string>
+    <string name="calendar_status_ovulation">این روز، زمان تخمک‌گذاری تخمینی است.</string>
+    <string name="calendar_status_none">برای این روز رویداد ثبت‌شده یا پیش‌بینی‌شده‌ای وجود ندارد.</string>
+
+    <string name="calendar_disclaimer">پیش‌بینی‌های تقویم تخمینی هستند و نباید به‌عنوان روش پیشگیری از بارداری استفاده شوند.</string>
+
+
+    <string name="daily_log_title">گزارش روزانه</string>
+    <string name="daily_log_subtitle">حس و حال و تغییرات بدنت را ثبت کن.</string>
+    <string name="daily_log_date">تاریخ گزارش</string>
+    <string name="daily_log_change_date">تغییر تاریخ</string>
+    <string name="daily_log_bleeding_title">شدت خونریزی</string>
+    <string name="daily_log_bleeding_subtitle">وضعیت خونریزی امروز را انتخاب کن.</string>
+    <string name="daily_log_none">بدون خونریزی</string>
+    <string name="daily_log_light">کم</string>
+    <string name="daily_log_medium">متوسط</string>
+    <string name="daily_log_heavy">زیاد</string>
+    <string name="daily_log_symptoms_title">علائم جسمی</string>
+    <string name="daily_log_symptoms_subtitle">تمام مواردی را که تجربه می‌کنی انتخاب کن.</string>
+    <string name="daily_log_cramps">گرفتگی شکم</string>
+    <string name="daily_log_back_pain">کمردرد</string>
+    <string name="daily_log_headache">سردرد</string>
+    <string name="daily_log_bloating">نفخ</string>
+    <string name="daily_log_breast_tenderness">حساسیت سینه</string>
+    <string name="daily_log_fatigue">خستگی</string>
+    <string name="daily_log_acne">جوش صورت</string>
+    <string name="daily_log_mood_title">وضعیت روحی</string>
+    <string name="daily_log_mood_subtitle">امروز از نظر روحی چه احساسی داری؟</string>
+    <string name="daily_log_happy">شاد</string>
+    <string name="daily_log_calm">آرام</string>
+    <string name="daily_log_anxious">مضطرب</string>
+    <string name="daily_log_sad">غمگین</string>
+    <string name="daily_log_irritable">کلافه</string>
+    <string name="daily_log_energy_title">سطح انرژی</string>
+    <string name="daily_log_energy_subtitle">انرژی امروزت را از ۱ تا ۵ مشخص کن.</string>
+    <string name="daily_log_sleep_title">کیفیت خواب</string>
+    <string name="daily_log_sleep_subtitle">کیفیت خوابت در شب گذشته چطور بود؟</string>
+    <string name="daily_log_low">کم</string>
+    <string name="daily_log_high">زیاد</string>
+    <string name="daily_log_selected_rating">مقدار انتخاب‌شده: %1$d از ۵</string>
+    <string name="daily_log_notes_title">یادداشت روزانه</string>
+    <string name="daily_log_notes_subtitle">هر نکته دیگری که دوست داری ثبت کن.</string>
+    <string name="daily_log_notes_hint">امروز چه چیزی را تجربه کردی؟</string>
+    <string name="daily_log_save">ذخیره گزارش روزانه</string>
+    <string name="daily_log_delete">حذف گزارش این روز</string>
+    <string name="daily_log_delete_title">حذف گزارش</string>
+    <string name="daily_log_delete_confirmation">آیا مطمئنی که می‌خواهی گزارش این روز را حذف کنی؟</string>
+    <string name="daily_log_cancel">انصراف</string>
+    <string name="daily_log_error_energy">سطح انرژی معتبر نیست.</string>
+    <string name="daily_log_error_sleep">کیفیت خواب معتبر نیست.</string>
+    <string name="daily_log_error_bleeding">شدت خونریزی معتبر نیست.</string>
+    <string name="daily_log_error_mood">وضعیت روحی معتبر نیست.</string>
+    <string name="daily_log_error_unknown">ذخیره اطلاعات با خطا مواجه شد.</string>
+    <string name="daily_log_select_date">انتخاب تاریخ گزارش</string>
+
+    <string name="daily_journal_title">گزارش روزانه</string>
+    <string name="daily_journal_subtitle">علائم، خلق‌وخو، انرژی و وضعیت روزانه خود را ثبت کن.</string>
+    <string name="back_to_dashboard">بازگشت به داشبورد</string>
+
+    <string name="calendar_daily_log_title">خلاصه وضعیت روزانه</string>
+    <string name="calendar_daily_log_empty">برای این روز گزارشی ثبت نشده است.</string>
+    <string name="calendar_daily_log_symptoms">علائم</string>
+    <string name="calendar_daily_log_note">یادداشت</string>
 </resources>

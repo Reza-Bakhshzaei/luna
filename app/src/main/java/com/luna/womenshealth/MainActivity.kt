@@ -1,7 +1,7 @@
 package com.luna.womenshealth
 
-import android.content.Context
 import android.os.Bundle
+import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModelProvider
 import com.luna.womenshealth.core.localization.AppLanguage
 import com.luna.womenshealth.feature.cycle.CycleDashboardScreen
 import com.luna.womenshealth.feature.cycle.CycleViewModel
+import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
 import com.luna.womenshealth.ui.theme.LunaTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -16,6 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     private lateinit var cycleViewModel: CycleViewModel
+    private lateinit var dailyLogViewModel: DailyLogViewModel
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -24,14 +26,19 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        cycleViewModel = ViewModelProvider(this)[CycleViewModel::class.java]
+        cycleViewModel =
+            ViewModelProvider(this)[CycleViewModel::class.java]
+
+        dailyLogViewModel =
+            ViewModelProvider(this)[DailyLogViewModel::class.java]
 
         enableEdgeToEdge()
 
         setContent {
             LunaTheme {
                 CycleDashboardScreen(
-                    viewModel = cycleViewModel
+                    viewModel = cycleViewModel,
+                    dailyLogViewModel = dailyLogViewModel
                 )
             }
         }

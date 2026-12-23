@@ -1,3 +1,4 @@
+
 package com.luna.womenshealth.feature.cycle
 
 import androidx.compose.foundation.layout.Arrangement
@@ -11,70 +12,104 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.luna.womenshealth.data.local.entity.CycleRecord
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
-import androidx.compose.ui.res.stringResource
 import com.luna.womenshealth.R
-
+import com.luna.womenshealth.core.localization.AppLanguage
+import com.luna.womenshealth.core.localization.LunaDateFormatter
+import com.luna.womenshealth.data.local.entity.CycleRecord
+import java.time.LocalDate
 
 @Composable
 fun AddCycleDialog(
     viewModel: CycleViewModel,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    cycleToEdit: CycleRecord? = null
 ) {
     val state by viewModel.uiState.collectAsState()
-    val initialCount = remember { state.cycles.size }
 
-    var startDate by remember { mutableStateOf(LocalDate.now()) }
-    var endDate by remember { mutableStateOf<LocalDate?>(null) }
-    var hasEnded by remember { mutableStateOf(false) }
-    var flowIntensity by remember { mutableStateOf<Int?>(null) }
-    var note by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
-    var showStartPicker by remember { mutableStateOf(false) }
-    var showEndPicker by remember { mutableStateOf(false) }
-
-    val formatter = remember {
-        DateTimeFormatter
-            .ofLocalizedDate(FormatStyle.MEDIUM)
-            .withLocale(Locale.getDefault())
+    val language = remember(context) {
+        AppLanguage.getLanguage(context)
     }
 
-    // Close only after Room emits the newly saved record.
-    LaunchedEffect(state.cycles.size) {
-        if (state.cycles.size > initialCount) {
-            onDismiss()
+    var startDate by remember(cycleToEdit?.id) {
+        mutableStateOf(
+            cycleToEdit?.startDate ?: LocalDate.now()
+        )
+    }
+
+    var endDate by remember(cycleToEdit?.id) {
+        mutableStateOf(cycleToEdit?.endDate)
+    }
+
+    var hasEnded by remember(cycleToEdit?.id) {
+        mutableStateOf(cycleToEdit?.endDate != null)
+    }
+
+    var flowIntensity by remember(cycleToEdit?.id) {
+        mutableStateOf(cycleToEdit?.flowIntensity)
+    }
+
+    var note by remember(cycleToEdit?.id) {
+        mutableStateOf(cycleToEdit?.note.orEmpty())
+    }
+
+    var showStartPicker by remember {
+        mutableStateOf(false)
+    }
+
+    var showEndPicker by remember {
+        mutableStateOf(false)
+    }
+
+    var saveStarted by remember {
+        mutableStateOf(false)
+    }
+
+    // Close the dialog only after a successful save or update.
+    LaunchedEffect(
+        state.isSaving,
+        state.error,
+        state.cycles
+    ) {
+        if (state.isSaving) {
+            saveStarted = true
+        } else if (saveStarted) {
+            saveStarted = false
+
+            if (state.error == null) {
+                onDismiss()
+            }
         }
     }
 
     Dialog(
         onDismissRequest = {
-            if (!state.isSaving) onDismiss()
+            if (!state.isSaving) {
+                viewModel.clearError()
+                onDismiss()
+            }
         },
         properties = DialogProperties(
             usePlatformDefaultWidth = false
@@ -92,8 +127,16 @@ fun AddCycleDialog(
                     .verticalScroll(rememberScrollState())
                     .padding(22.dp)
             ) {
+
+                // Title
                 Text(
-                    text = stringResource(R.string.add_period_title),
+                    text = stringResource(
+                        if (cycleToEdit == null) {
+                            R.string.add_period_title
+                        } else {
+                            R.string.edit_period_title
+                        }
+                    ),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onSurface
                 )
@@ -101,13 +144,20 @@ fun AddCycleDialog(
                 Spacer(Modifier.height(6.dp))
 
                 Text(
-                    text = stringResource(R.string.add_period_description),
+                    text = stringResource(
+                        if (cycleToEdit == null) {
+                            R.string.add_period_description
+                        } else {
+                            R.string.edit_period_description
+                        }
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
 
                 Spacer(Modifier.height(22.dp))
 
+                // Start date
                 Text(
                     text = stringResource(R.string.start_date_label),
                     style = MaterialTheme.typography.titleSmall
@@ -116,31 +166,45 @@ fun AddCycleDialog(
                 Spacer(Modifier.height(8.dp))
 
                 OutlinedTextField(
-                    value = startDate.format(formatter),
+                    value = LunaDateFormatter.format(
+                        date = startDate,
+                        language = language
+                    ),
                     onValueChange = {},
                     readOnly = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(14.dp),
                     trailingIcon = {
-                        TextButton(onClick = {
-                            showStartPicker = true
-                        }) {
-                            Text(stringResource(R.string.change_date))
+                        TextButton(
+                            onClick = {
+                                showStartPicker = true
+                            },
+                            enabled = !state.isSaving
+                        ) {
+                            Text(
+                                stringResource(R.string.change_date)
+                            )
                         }
                     }
                 )
 
                 Spacer(Modifier.height(16.dp))
 
+                // Period ended checkbox
                 Row(
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    androidx.compose.material3.Checkbox(
+                    Checkbox(
                         checked = hasEnded,
+                        enabled = !state.isSaving,
                         onCheckedChange = { checked ->
                             hasEnded = checked
-                            if (!checked) endDate = null
-                            else if (endDate == null) endDate = startDate
+
+                            if (!checked) {
+                                endDate = null
+                            } else if (endDate == null) {
+                                endDate = startDate
+                            }
                         }
                     )
 
@@ -150,6 +214,7 @@ fun AddCycleDialog(
                     )
                 }
 
+                // End date
                 if (hasEnded) {
                     Spacer(Modifier.height(10.dp))
 
@@ -161,16 +226,26 @@ fun AddCycleDialog(
                     Spacer(Modifier.height(8.dp))
 
                     OutlinedTextField(
-                        value = endDate?.format(formatter).orEmpty(),
+                        value = endDate?.let {
+                            LunaDateFormatter.format(
+                                date = it,
+                                language = language
+                            )
+                        }.orEmpty(),
                         onValueChange = {},
                         readOnly = true,
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(14.dp),
                         trailingIcon = {
-                            TextButton(onClick = {
-                                showEndPicker = true
-                            }) {
-                                Text(stringResource(R.string.change_date))
+                            TextButton(
+                                onClick = {
+                                    showEndPicker = true
+                                },
+                                enabled = !state.isSaving
+                            ) {
+                                Text(
+                                    stringResource(R.string.change_date)
+                                )
                             }
                         }
                     )
@@ -178,6 +253,7 @@ fun AddCycleDialog(
 
                 Spacer(Modifier.height(20.dp))
 
+                // Flow intensity
                 Text(
                     text = stringResource(R.string.flow_intensity_label),
                     style = MaterialTheme.typography.titleSmall
@@ -190,23 +266,31 @@ fun AddCycleDialog(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     listOf(
-                        1 to "Light",
-                        2 to "Medium",
-                        3 to "Heavy"
+                        1 to stringResource(R.string.flow_light),
+                        2 to stringResource(R.string.flow_medium),
+                        3 to stringResource(R.string.flow_heavy)
                     ).forEach { (value, label) ->
                         FilterChip(
                             selected = flowIntensity == value,
+                            enabled = !state.isSaving,
                             onClick = {
                                 flowIntensity =
-                                    if (flowIntensity == value) null else value
+                                    if (flowIntensity == value) {
+                                        null
+                                    } else {
+                                        value
+                                    }
                             },
-                            label = { Text(label) }
+                            label = {
+                                Text(label)
+                            }
                         )
                     }
                 }
 
                 Spacer(Modifier.height(18.dp))
 
+                // Optional note
                 Text(
                     text = stringResource(R.string.note_optional),
                     style = MaterialTheme.typography.titleSmall
@@ -216,16 +300,22 @@ fun AddCycleDialog(
 
                 OutlinedTextField(
                     value = note,
-                    onValueChange = { note = it },
+                    onValueChange = {
+                        note = it
+                    },
+                    enabled = !state.isSaving,
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
                     maxLines = 4,
                     shape = RoundedCornerShape(14.dp),
                     placeholder = {
-                        Text(stringResource(R.string.note_hint))
+                        Text(
+                            stringResource(R.string.note_hint)
+                        )
                     }
                 )
 
+                // Error message
                 state.error?.let { error ->
                     Spacer(Modifier.height(12.dp))
 
@@ -238,6 +328,7 @@ fun AddCycleDialog(
 
                 Spacer(Modifier.height(22.dp))
 
+                // Actions
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -249,23 +340,53 @@ fun AddCycleDialog(
                         },
                         enabled = !state.isSaving
                     ) {
-                        Text(stringResource(R.string.cancel))
+                        Text(
+                            stringResource(R.string.cancel)
+                        )
                     }
 
                     Button(
                         onClick = {
-                            viewModel.addCycle(
-                                startDate = startDate,
-                                endDate = if (hasEnded) endDate else null,
-                                flowIntensity = flowIntensity,
-                                note = note.trim().ifBlank { null }
-                            )
+                            val finalEndDate =
+                                if (hasEnded) endDate else null
+
+                            val finalNote =
+                                note.trim().ifBlank { null }
+
+                            viewModel.clearError()
+
+                            if (cycleToEdit == null) {
+                                viewModel.addCycle(
+                                    startDate = startDate,
+                                    endDate = finalEndDate,
+                                    flowIntensity = flowIntensity,
+                                    note = finalNote
+                                )
+                            } else {
+                                viewModel.updateCycle(
+                                    cycleToEdit.copy(
+                                        startDate = startDate,
+                                        endDate = finalEndDate,
+                                        flowIntensity = flowIntensity,
+                                        note = finalNote
+                                    )
+                                )
+                            }
                         },
                         enabled = !state.isSaving,
                         modifier = Modifier.weight(1f)
                     ) {
                         Text(
-                            if (state.isSaving) stringResource(R.string.saving) else stringResource(R.string.save_period)
+                            text = when {
+                                state.isSaving ->
+                                    stringResource(R.string.saving)
+
+                                cycleToEdit == null ->
+                                    stringResource(R.string.save_period)
+
+                                else ->
+                                    stringResource(R.string.update_period)
+                            }
                         )
                     }
                 }
@@ -273,80 +394,44 @@ fun AddCycleDialog(
         }
     }
 
+    // Start date picker
     if (showStartPicker) {
-        val pickerState = rememberDatePickerState(
-            initialSelectedDateMillis = startDate
-                .atStartOfDay(ZoneOffset.UTC)
-                .toInstant()
-                .toEpochMilli()
-        )
+        LunaDatePickerDialog(
+            initialDate = startDate,
+            language = language,
+            title = stringResource(R.string.start_date_label),
+            maxDate = LocalDate.now(),
+            onDateSelected = { selectedDate ->
+                startDate = selectedDate
 
-        DatePickerDialog(
-            onDismissRequest = { showStartPicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        pickerState.selectedDateMillis?.let { millis ->
-                            startDate = Instant.ofEpochMilli(millis)
-                                .atZone(ZoneOffset.UTC)
-                                .toLocalDate()
-
-                            if (endDate != null && endDate!! < startDate) {
-                                endDate = startDate
-                            }
-                        }
-                        showStartPicker = false
-                    }
-                ) {
-                    Text(stringResource(R.string.select_date))
+                if (endDate != null && endDate!!.isBefore(selectedDate)) {
+                    endDate = selectedDate
                 }
+
+                showStartPicker = false
             },
-            dismissButton = {
-                TextButton(onClick = {
-                    showStartPicker = false
-                }) {
-                    Text(stringResource(R.string.cancel))
-                }
+            onDismiss = {
+                showStartPicker = false
             }
-        ) {
-            DatePicker(state = pickerState)
-        }
+        )
     }
 
+    // End date picker
     if (showEndPicker) {
-        val pickerState = rememberDatePickerState(
-            initialSelectedDateMillis = (endDate ?: startDate)
-                .atStartOfDay(ZoneOffset.UTC)
-                .toInstant()
-                .toEpochMilli()
-        )
-
-        DatePickerDialog(
-            onDismissRequest = { showEndPicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        pickerState.selectedDateMillis?.let { millis ->
-                            endDate = Instant.ofEpochMilli(millis)
-                                .atZone(ZoneOffset.UTC)
-                                .toLocalDate()
-                        }
-                        showEndPicker = false
-                    }
-                ) {
-                    Text(stringResource(R.string.select_date))
-                }
+        LunaDatePickerDialog(
+            initialDate = endDate ?: startDate,
+            language = language,
+            title = stringResource(R.string.end_date_label),
+            minDate = startDate,
+            maxDate = LocalDate.now(),
+            onDateSelected = { selectedDate ->
+                endDate = selectedDate
+                showEndPicker = false
             },
-            dismissButton = {
-                TextButton(onClick = {
-                    showEndPicker = false
-                }) {
-                    Text(stringResource(R.string.cancel))
-                }
+            onDismiss = {
+                showEndPicker = false
             }
-        ) {
-            DatePicker(state = pickerState)
-        }
+        )
     }
 }
 
@@ -367,5 +452,8 @@ private fun cycleErrorText(error: CycleError): String {
 
         CycleError.UNKNOWN ->
             stringResource(R.string.error_unknown)
+
+        CycleError.MINIMUM_GAP_NOT_MET ->
+            stringResource(R.string.error_minimum_gap_not_met)
     }
 }

@@ -59,4 +59,129 @@
     <string name="language_english" translatable="false">English</string>
     <string name="language_persian" translatable="false">Persian</string>
     <string name="language_changed" translatable="false">Language updated</string>
+    <string name="settings_save" translatable="false">Save</string>
+
+    <string name="cycle_history_title" translatable="false">Previous Cycles</string>
+    <string name="cycle_history_subtitle" translatable="false">Your previously recorded periods</string>
+    <string name="no_previous_cycles" translatable="false">No previous cycles have been recorded yet.</string>
+
+    <string name="edit_period_title" translatable="false">Edit Period</string>
+    <string name="edit_period_description" translatable="false">Update your recorded period details.</string>
+    <string name="update_period" translatable="false">Save Changes</string>
+
+    <string name="cycle_details_title" translatable="false">Period Details</string>
+    <string name="period_start_date" translatable="false">Start Date</string>
+    <string name="period_end_date" translatable="false">End Date</string>
+    <string name="period_not_finished" translatable="false">Still ongoing</string>
+    <string name="not_specified" translatable="false">Not specified</string>
+    <string name="edit_period" translatable="false">Edit</string>
+    <string name="delete_period" translatable="false">Delete</string>
+    <string name="delete_period_title" translatable="false">Delete Period</string>
+    <string name="delete_period_confirmation" translatable="false">Are you sure you want to delete this period record? This action cannot be undone.</string>
+    <string name="close" translatable="false">Close</string>
+
+    <string name="error_minimum_gap_not_met" translatable="false">There must be at least 14 full days between the end of one period and the start of the next.</string>
+
+    <string name="prediction_title" translatable="false">Cycle Forecast</string>
+    <string name="prediction_subtitle" translatable="false">Estimates based on your recorded cycle history</string>
+    <string name="prediction_need_more_data" translatable="false">Record at least two periods, including the previous period\'s end date, to calculate a personal forecast.</string>
+    <string name="prediction_default_duration" translatable="false">Default period duration: %1$d days</string>
+    <string name="predicted_next_period" translatable="false">Next period</string>
+    <string name="predicted_period_end" translatable="false">Estimated period end</string>
+    <string name="predicted_ovulation" translatable="false">Estimated ovulation</string>
+    <string name="predicted_fertile_window" translatable="false">Fertile window</string>
+    <string name="predicted_date_range" translatable="false">%1$s – %2$s</string>
+    <string name="days_until_next_period" translatable="false">%1$d days until your next period</string>
+    <string name="predicted_period_today" translatable="false">Your next period is estimated for today</string>
+    <string name="predicted_period_passed" translatable="false">The estimated date has passed</string>
+    <string name="prediction_confidence_moderate" translatable="false">Moderate estimate confidence</string>
+    <string name="prediction_confidence_low" translatable="false">Low estimate confidence</string>
+    <string name="prediction_confidence_insufficient" translatable="false">Not enough cycle history</string>
+    <string name="prediction_disclaimer" translatable="false">These dates are estimates, not medical advice or a reliable method of contraception.</string>
+
+
+    <string name="calendar_title" translatable="false">Cycle Calendar</string>
+    <string name="calendar_subtitle" translatable="false">Explore your cycle history and upcoming estimates</string>
+    <string name="calendar_previous_month" translatable="false">Previous month</string>
+    <string name="calendar_next_month" translatable="false">Next month</string>
+
+    <string name="calendar_mon" translatable="false">Mon</string>
+    <string name="calendar_tue" translatable="false">Tue</string>
+    <string name="calendar_wed" translatable="false">Wed</string>
+    <string name="calendar_thu" translatable="false">Thu</string>
+    <string name="calendar_fri" translatable="false">Fri</string>
+    <string name="calendar_sat" translatable="false">Sat</string>
+    <string name="calendar_sun" translatable="false">Sun</string>
+
+    <string name="calendar_legend_period" translatable="false">Recorded period</string>
+    <string name="calendar_legend_predicted" translatable="false">Predicted period</string>
+    <string name="calendar_legend_fertile" translatable="false">Fertile window</string>
+    <string name="calendar_legend_ovulation" translatable="false">Ovulation</string>
+
+    <string name="calendar_status_period" translatable="false">This day is part of a recorded period.</string>
+    <string name="calendar_status_predicted" translatable="false">Estimated period day.</string>
+    <string name="calendar_status_fertile" translatable="false">Estimated fertile window.</string>
+    <string name="calendar_status_ovulation" translatable="false">Estimated ovulation day.</string>
+    <string name="calendar_status_none" translatable="false">No cycle event recorded or predicted for this day.</string>
+
+    <string name="calendar_disclaimer" translatable="false">Calendar predictions are estimates and should not be used as contraception.</string>
+
+
+    <string name="daily_log_title" translatable="false">Daily Journal</string>
+    <string name="daily_log_subtitle" translatable="false">Track how you feel and how your body changes.</string>
+    <string name="daily_log_date" translatable="false">Entry date</string>
+    <string name="daily_log_change_date" translatable="false">Change date</string>
+    <string name="daily_log_bleeding_title" translatable="false">Bleeding intensity</string>
+    <string name="daily_log_bleeding_subtitle" translatable="false">How heavy is your bleeding today?</string>
+    <string name="daily_log_none" translatable="false">None</string>
+    <string name="daily_log_light" translatable="false">Light</string>
+    <string name="daily_log_medium" translatable="false">Medium</string>
+    <string name="daily_log_heavy" translatable="false">Heavy</string>
+    <string name="daily_log_symptoms_title" translatable="false">Physical symptoms</string>
+    <string name="daily_log_symptoms_subtitle" translatable="false">Select all symptoms you experience.</string>
+    <string name="daily_log_cramps" translatable="false">Cramps</string>
+    <string name="daily_log_back_pain" translatable="false">Back pain</string>
+    <string name="daily_log_headache" translatable="false">Headache</string>
+    <string name="daily_log_bloating" translatable="false">Bloating</string>
+    <string name="daily_log_breast_tenderness" translatable="false">Breast tenderness</string>
+    <string name="daily_log_fatigue" translatable="false">Fatigue</string>
+    <string name="daily_log_acne" translatable="false">Acne</string>
+    <string name="daily_log_mood_title" translatable="false">Mood</string>
+    <string name="daily_log_mood_subtitle" translatable="false">How are you feeling emotionally today?</string>
+    <string name="daily_log_happy" translatable="false">Happy</string>
+    <string name="daily_log_calm" translatable="false">Calm</string>
+    <string name="daily_log_anxious" translatable="false">Anxious</string>
+    <string name="daily_log_sad" translatable="false">Sad</string>
+    <string name="daily_log_irritable" translatable="false">Irritable</string>
+    <string name="daily_log_energy_title" translatable="false">Energy level</string>
+    <string name="daily_log_energy_subtitle" translatable="false">Rate your energy from 1 to 5.</string>
+    <string name="daily_log_sleep_title" translatable="false">Sleep quality</string>
+    <string name="daily_log_sleep_subtitle" translatable="false">How was your sleep last night?</string>
+    <string name="daily_log_low" translatable="false">Low</string>
+    <string name="daily_log_high" translatable="false">High</string>
+    <string name="daily_log_selected_rating" translatable="false">Selected: %1$d of 5</string>
+    <string name="daily_log_notes_title" translatable="false">Daily notes</string>
+    <string name="daily_log_notes_subtitle" translatable="false">Add anything else you want to remember.</string>
+    <string name="daily_log_notes_hint" translatable="false">How was your day?</string>
+    <string name="daily_log_save" translatable="false">Save daily log</string>
+    <string name="daily_log_delete" translatable="false">Delete this entry</string>
+    <string name="daily_log_delete_title" translatable="false">Delete entry</string>
+    <string name="daily_log_delete_confirmation" translatable="false">Are you sure you want to delete this day\'s entry?</string>
+    <string name="daily_log_cancel" translatable="false">Cancel</string>
+    <string name="daily_log_error_energy" translatable="false">Invalid energy level.</string>
+    <string name="daily_log_error_sleep" translatable="false">Invalid sleep quality.</string>
+    <string name="daily_log_error_bleeding" translatable="false">Invalid bleeding intensity.</string>
+    <string name="daily_log_error_mood" translatable="false">Invalid mood.</string>
+    <string name="daily_log_error_unknown" translatable="false">Something went wrong while saving.</string>
+    <string name="daily_log_select_date" translatable="false">Select entry date</string>
+
+    <string name="daily_journal_title" translatable="false">Daily Journal</string>
+    <string name="daily_journal_subtitle" translatable="false">Track your symptoms, mood, energy and daily wellbeing.</string>
+    <string name="back_to_dashboard" translatable="false">Back to dashboard</string>
+
+    <string name="calendar_daily_log_title" translatable="false">Daily Health Summary</string>
+    <string name="calendar_daily_log_empty" translatable="false">No daily journal entry for this date.</string>
+    <string name="calendar_daily_log_symptoms" translatable="false">Symptoms</string>
+    <string name="calendar_daily_log_note" translatable="false">Notes</string>
+
 </resources>

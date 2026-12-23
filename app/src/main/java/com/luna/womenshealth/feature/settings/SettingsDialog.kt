@@ -90,7 +90,7 @@ fun SettingsDialog(
                     (context as? Activity)?.recreate()
                 }
             ) {
-                Text(stringResource(R.string.save_period))
+                Text(stringResource(R.string.settings_save))
             }
         },
         dismissButton = {

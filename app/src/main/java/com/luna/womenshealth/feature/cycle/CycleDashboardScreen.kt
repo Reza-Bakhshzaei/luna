@@ -2,6 +2,7 @@
 package com.luna.womenshealth.feature.cycle
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,21 +29,20 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.luna.womenshealth.R
 import com.luna.womenshealth.data.local.entity.CycleRecord
-import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import java.util.Locale
+import com.luna.womenshealth.core.localization.AppLanguage
+import com.luna.womenshealth.core.localization.LunaDateFormatter
 import androidx.compose.material3.Button
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -50,26 +50,88 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
 import androidx.compose.material3.IconButton
 import com.luna.womenshealth.feature.settings.SettingsDialog
+import androidx.activity.compose.BackHandler
+import androidx.compose.material3.TextButton
+import com.luna.womenshealth.core.localization.LunaJalaliCalendar.toPersianDigits
+import com.luna.womenshealth.feature.dailylog.DailyLogScreen
+import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
+import org.intellij.lang.annotations.Language
 
 @Composable
 fun CycleDashboardScreen(
-    viewModel: CycleViewModel
+    viewModel: CycleViewModel,
+    dailyLogViewModel: DailyLogViewModel
 ) {
     val state by viewModel.uiState.collectAsState()
+    val context = LocalContext.current
+    val language = remember(context) { AppLanguage.getLanguage(context) }
+
+    var showDailyLogScreen by remember {
+        mutableStateOf(false)
+    }
+
+    BackHandler(enabled = showDailyLogScreen) {
+        showDailyLogScreen = false
+    }
+
+    if (showDailyLogScreen) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .windowInsetsPadding(WindowInsets.statusBars)
+        ) {
+            TextButton(
+                onClick = {
+                    showDailyLogScreen = false
+                },
+                modifier = Modifier.padding(horizontal = 12.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.back_to_dashboard)
+                )
+            }
+
+            Box(
+                modifier = Modifier.weight(1f)
+            ) {
+                DailyLogScreen(
+                    viewModel = dailyLogViewModel,
+                    language = language
+                )
+            }
+        }
+
+        return
+    }
 
     var showSettingsDialog by remember {
         mutableStateOf(false)
     }
 
-    val latestCycle = state.cycles.firstOrNull()
+    val sortedCycles = state.cycles.sortedByDescending { it.startDate }
+    val latestCycle = sortedCycles.firstOrNull()
 
     var showAddCycleDialog by remember {
         mutableStateOf(false)
     }
 
-    val dateFormatter = DateTimeFormatter
-        .ofLocalizedDate(FormatStyle.MEDIUM)
-        .withLocale(Locale.getDefault())
+    var selectedCycle by remember {
+        mutableStateOf<CycleRecord?>(null)
+    }
+
+    var cycleToEdit by remember {
+        mutableStateOf<CycleRecord?>(null)
+    }
+
+    val dailyLogState by dailyLogViewModel.uiState.collectAsState()
+
+    val loggedDates = remember(dailyLogState.dailyLogs) {
+        dailyLogState.dailyLogs
+            .map { it.date }
+            .toSet()
+    }
+
 
     val background = MaterialTheme.colorScheme.background
     val primary = MaterialTheme.colorScheme.primary
@@ -97,8 +159,64 @@ fun CycleDashboardScreen(
         CycleHeroCard(
             cycleCount = state.cycles.size,
             latestCycle = latestCycle,
-            dateFormatter = dateFormatter
+            language = language
         )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        CyclePredictionCard(
+            cycles = state.cycles,
+            language = language
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        CycleCalendarCard(
+            cycles = state.cycles,
+            language = language,
+            dailyLogDates = loggedDates,
+            selectedDailyLog = dailyLogState.dailyLog,
+            onDateClick = { selectedDate ->
+                dailyLogViewModel.selectDate(selectedDate)
+                showDailyLogScreen = true
+            }
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    showDailyLogScreen = true
+                },
+            shape = RoundedCornerShape(22.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.secondaryContainer
+            ),
+            elevation = CardDefaults.cardElevation(
+                defaultElevation = 1.dp
+            )
+        ) {
+            Column(
+                modifier = Modifier.padding(18.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.daily_journal_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+
+                Spacer(modifier = Modifier.height(6.dp))
+
+                Text(
+                    text = stringResource(R.string.daily_journal_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSecondaryContainer
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
 
@@ -136,16 +254,18 @@ fun CycleDashboardScreen(
                 title = stringResource(R.string.cycles_recorded),
                 value = state.cycles.size.toString(),
                 description = stringResource(R.string.total_cycles_description),
-                accent = primary
+                accent = primary,
+                language = language
             )
 
             OverviewMetricCard(
                 modifier = Modifier.weight(1f),
                 title = stringResource(R.string.latest_period_start),
-                value = latestCycle?.startDate?.format(dateFormatter)
+                value = latestCycle?.let { LunaDateFormatter.format(it.startDate, language) }
                     ?: stringResource(R.string.not_recorded),
                 description = stringResource(R.string.last_record_description),
-                accent = MaterialTheme.colorScheme.tertiary
+                accent = MaterialTheme.colorScheme.tertiary,
+                language = language
             )
         }
 
@@ -166,13 +286,24 @@ fun CycleDashboardScreen(
             latestCycle != null -> {
                 LatestCycleCard(
                     cycle = latestCycle,
-                    dateFormatter = dateFormatter
+                    language = language,
+                    onClick = { selectedCycle = latestCycle }
                 )
             }
 
             else -> {
                 EmptyCycleState()
             }
+        }
+
+        if (!state.isLoading && state.cycles.size > 1) {
+            Spacer(modifier = Modifier.height(28.dp))
+
+            CycleHistorySection(
+                cycles = sortedCycles.drop(1),
+                language = language,
+                onCycleClick = { selectedCycle = it }
+            )
         }
 
         state.error?.let { error ->
@@ -192,6 +323,37 @@ fun CycleDashboardScreen(
             }
         )
     }
+
+    cycleToEdit?.let { cycle ->
+        AddCycleDialog(
+            viewModel = viewModel,
+            cycleToEdit = cycle,
+            onDismiss = {
+                cycleToEdit = null
+            }
+        )
+    }
+
+    selectedCycle?.let { cycle ->
+        CycleDetailsDialog(
+            cycle = cycle,
+            language = language,
+            onEdit = { selected ->
+                selectedCycle = null
+                viewModel.clearError()
+                cycleToEdit = selected
+            },
+            onDelete = { selected ->
+                viewModel.clearError()
+                viewModel.deleteCycle(selected)
+                selectedCycle = null
+            },
+            onDismiss = {
+                selectedCycle = null
+            }
+        )
+    }
+
     if (showSettingsDialog) {
         SettingsDialog(
             onDismiss = {
@@ -280,7 +442,7 @@ private fun DashboardHeader(
 private fun CycleHeroCard(
     cycleCount: Int,
     latestCycle: CycleRecord?,
-    dateFormatter: DateTimeFormatter
+    language: String
 ) {
     val shape = RoundedCornerShape(28.dp)
 
@@ -367,7 +529,7 @@ private fun CycleHeroCard(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = cycleCount.toString(),
+                        text = if(language == AppLanguage.PERSIAN) cycleCount.toString().toPersianDigits() else cycleCount.toString(),
                         color = Color.White,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold
@@ -386,7 +548,7 @@ private fun CycleHeroCard(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = latestCycle?.startDate?.format(dateFormatter)
+                        text = latestCycle?.let { LunaDateFormatter.format(it.startDate, language) }
                             ?: stringResource(R.string.not_recorded),
                         color = Color.White,
                         style = MaterialTheme.typography.titleMedium,
@@ -426,7 +588,8 @@ private fun OverviewMetricCard(
     title: String,
     value: String,
     description: String,
-    accent: Color
+    accent: Color,
+    language: String
 ) {
     Card(
         modifier = modifier,
@@ -467,7 +630,7 @@ private fun OverviewMetricCard(
             Spacer(modifier = Modifier.height(6.dp))
 
             Text(
-                text = value,
+                text = if (language == AppLanguage.PERSIAN) value.toPersianDigits() else value,
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
@@ -487,10 +650,13 @@ private fun OverviewMetricCard(
 @Composable
 private fun LatestCycleCard(
     cycle: CycleRecord,
-    dateFormatter: DateTimeFormatter
+    language: String,
+    onClick: () -> Unit
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -504,14 +670,14 @@ private fun LatestCycleCard(
         ) {
             InfoRow(
                 title = stringResource(R.string.period_start),
-                value = cycle.startDate.format(dateFormatter)
+                value = LunaDateFormatter.format(cycle.startDate, language)
             )
 
             Spacer(modifier = Modifier.height(16.dp))
 
             InfoRow(
                 title = stringResource(R.string.period_end),
-                value = cycle.endDate?.format(dateFormatter)
+                value = cycle.endDate?.let { LunaDateFormatter.format(it, language) }
                     ?: stringResource(R.string.not_recorded)
             )
 
@@ -544,6 +710,99 @@ private fun LatestCycleCard(
                     text = note,
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurface
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CycleHistorySection(
+    cycles: List<CycleRecord>,
+    language: String,
+    onCycleClick: (CycleRecord) -> Unit
+) {
+    Column {
+        SectionTitle(
+            title = stringResource(R.string.cycle_history_title),
+            subtitle = stringResource(R.string.cycle_history_subtitle)
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        if (cycles.isEmpty()) {
+            Text(
+                text = stringResource(R.string.no_previous_cycles),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 18.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                cycles.forEach { cycle ->
+                    CycleHistoryItem(
+                        cycle = cycle,
+                        language = language,
+                        onClick = { onCycleClick(cycle) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun CycleHistoryItem(
+    cycle: CycleRecord,
+    language: String,
+    onClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            InfoRow(
+                title = stringResource(R.string.period_start),
+                value = LunaDateFormatter.format(cycle.startDate, language)
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            InfoRow(
+                title = stringResource(R.string.period_end),
+                value = cycle.endDate?.let {
+                    LunaDateFormatter.format(it, language)
+                } ?: stringResource(R.string.not_recorded)
+            )
+
+            cycle.flowIntensity?.let { intensity ->
+                Spacer(modifier = Modifier.height(10.dp))
+                InfoRow(
+                    title = stringResource(R.string.flow_intensity),
+                    value = when (intensity) {
+                        1 -> stringResource(R.string.flow_light)
+                        2 -> stringResource(R.string.flow_medium)
+                        3 -> stringResource(R.string.flow_heavy)
+                        else -> stringResource(R.string.not_recorded)
+                    }
+                )
+            }
+
+            cycle.note?.takeIf { it.isNotBlank() }?.let { note ->
+                Spacer(modifier = Modifier.height(10.dp))
+                Text(
+                    text = note,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
@@ -659,6 +918,9 @@ private fun ErrorCard(
 
         CycleError.UNKNOWN ->
             stringResource(R.string.error_unknown)
+
+        CycleError.MINIMUM_GAP_NOT_MET ->
+            stringResource(R.string.error_minimum_gap_not_met)
     }
 
     Surface(

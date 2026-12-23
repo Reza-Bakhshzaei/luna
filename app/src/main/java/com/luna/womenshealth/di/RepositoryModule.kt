@@ -1,7 +1,9 @@
 package com.luna.womenshealth.di
 
 import com.luna.womenshealth.data.repository.CycleRepositoryImpl
+import com.luna.womenshealth.data.repository.DailyLogRepositoryImpl
 import com.luna.womenshealth.domain.repository.CycleRepository
+import com.luna.womenshealth.domain.repository.DailyLogRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -17,4 +19,10 @@ abstract class RepositoryModule {
     abstract fun bindCycleRepository(
         implementation: CycleRepositoryImpl
     ): CycleRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindDailyLogRepository(
+        implementation: DailyLogRepositoryImpl
+    ): DailyLogRepository
 }
