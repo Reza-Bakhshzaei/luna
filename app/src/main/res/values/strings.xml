@@ -258,4 +258,57 @@
     <string name="daily_insights_symptoms_title" translatable="false">Most frequently logged symptoms</string>
     <string name="daily_insights_no_symptoms" translatable="false">No symptoms have been recorded during this period.</string>
 
+
+    <string name="daily_trend_title" translatable="false">Daily Trends</string>
+    <string name="daily_trend_subtitle" translatable="false">Your energy and sleep patterns over the last 30 days</string>
+    <string name="daily_trend_no_data" translatable="false">Log your energy or sleep to see your trends.</string>
+    <string name="daily_trend_energy" translatable="false">Energy</string>
+    <string name="daily_trend_sleep" translatable="false">Sleep quality</string>
+
+
+    <string name="cycle_symptom_patterns_title" translatable="false">Symptoms Across Your Cycle</string>
+    <string name="cycle_symptom_patterns_subtitle" translatable="false">See when your symptoms are most often recorded during your cycles.</string>
+    <string name="cycle_symptom_patterns_empty" translatable="false">Record symptoms and period start dates to discover your patterns.</string>
+    <string name="cycle_symptom_total_count" translatable="false">%1$d records</string>
+    <string name="cycle_symptom_peak_day" translatable="false">Most frequent on cycle day %1$d (%2$d records)</string>
+    <string name="cycle_symptom_patterns_disclaimer" translatable="false">Patterns are based only on your recorded data and do not predict or diagnose health conditions.</string>
+
+
+    <string name="pregnancy_setup_title" translatable="false">Pregnancy Mode</string>
+    <string name="pregnancy_setup_subtitle" translatable="false">Let\'s personalize your pregnancy journey.</string>
+    <string name="pregnancy_setup_hero_title" translatable="false">Your journey starts here</string>
+    <string name="pregnancy_setup_hero_description" translatable="false">Enter the first day of your last menstrual period to estimate your pregnancy progress and due date.</string>
+    <string name="pregnancy_lmp_label" translatable="false">First day of last menstrual period</string>
+    <string name="pregnancy_lmp_helper" translatable="false">Choose the first day your last period started.</string>
+    <string name="pregnancy_due_date_label" translatable="false">Estimated due date</string>
+    <string name="pregnancy_due_date_estimated" translatable="false">This is an estimate based on a 280-day pregnancy.</string>
+    <string name="pregnancy_setup_disclaimer" translatable="false">The estimated due date is not a medical diagnosis. Your healthcare provider can confirm or adjust it based on your medical history and ultrasound.</string>
+    <string name="pregnancy_activate_button" translatable="false">Activate Pregnancy Mode</string>
+    <string name="pregnancy_saving" translatable="false">Saving...</string>
+    <string name="pregnancy_already_active" translatable="false">Pregnancy Mode is already active.</string>
+    <string name="pregnancy_open_dashboard" translatable="false">Open pregnancy dashboard</string>
+    <string name="pregnancy_error_future_date" translatable="false">The selected date cannot be in the future.</string>
+    <string name="pregnancy_error_generic" translatable="false">Something went wrong. Please try again.</string>
+    <string name="pregnancy_action_confirm" translatable="false">Confirm</string>
+    <string name="pregnancy_action_cancel" translatable="false">Cancel</string>
+
+
+    <string name="pregnancy_dashboard_title" translatable="false">Pregnancy Dashboard</string>
+    <string name="pregnancy_dashboard_loading" translatable="false">Loading pregnancy information...</string>
+    <string name="pregnancy_current_progress" translatable="false">Your pregnancy progress</string>
+    <string name="pregnancy_week_day_format" translatable="false">Week %1$d · Day %2$d</string>
+    <string name="pregnancy_progress_percentage" translatable="false">%1$d%% completed</string>
+    <string name="pregnancy_progress_caption" translatable="false">Your estimated journey through 40 weeks</string>
+    <string name="pregnancy_days_remaining" translatable="false">%1$d days until your estimated due date</string>
+    <string name="pregnancy_due_today" translatable="false">Your estimated due date is today</string>
+    <string name="pregnancy_due_date_passed" translatable="false">Estimated due date passed %1$d days ago</string>
+    <string name="pregnancy_dashboard_disclaimer" translatable="false">Pregnancy timing is an estimate. Actual pregnancy progress and delivery timing may differ. Follow your healthcare provider\'s advice.</string>
+    <string name="pregnancy_paused_title" translatable="false">Pregnancy Mode is paused</string>
+    <string name="pregnancy_paused_description">Your pregnancy information is preserved and remains available. You can resume this mode whenever you need.</string>
+    <string name="pregnancy_resume_button" translatable="false">Resume Pregnancy Mode</string>
+    <string name="pregnancy_pause_button" translatable="false">Pause Pregnancy Mode</string>
+    <string name="pregnancy_empty_title" translatable="false">Your pregnancy journey starts here</string>
+    <string name="pregnancy_empty_description" translatable="false">Set up your pregnancy information to see your progress.</string>
+    <string name="pregnancy_setup_button" translatable="false">Set up Pregnancy Mode</string>
+
 </resources>

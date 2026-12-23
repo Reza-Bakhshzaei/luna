@@ -261,4 +261,57 @@
     <string name="daily_insights_symptoms_title">علائم پرتکرار</string>
     <string name="daily_insights_no_symptoms">در این بازه علامتی ثبت نشده است.</string>
 
+
+    <string name="daily_trend_title">روند وضعیت روزانه</string>
+    <string name="daily_trend_subtitle">تغییرات انرژی و کیفیت خواب در ۳۰ روز گذشته</string>
+    <string name="daily_trend_no_data">برای مشاهده نمودار، سطح انرژی یا کیفیت خواب خود را ثبت کنید.</string>
+    <string name="daily_trend_energy">انرژی</string>
+    <string name="daily_trend_sleep">کیفیت خواب</string>
+
+
+    <string name="cycle_symptom_patterns_title">الگوی علائم در چرخه</string>
+    <string name="cycle_symptom_patterns_subtitle">مشاهده روزهایی از چرخه که علائم بیشتر در آن‌ها ثبت شده‌اند.</string>
+    <string name="cycle_symptom_patterns_empty">برای مشاهده الگوها، تاریخ شروع پریود و علائم روزانه را ثبت کنید.</string>
+    <string name="cycle_symptom_total_count">%1$d بار ثبت</string>
+    <string name="cycle_symptom_peak_day">بیشترین ثبت در روز %1$d چرخه (%2$d بار)</string>
+    <string name="cycle_symptom_patterns_disclaimer">این الگوها فقط بر اساس اطلاعات ثبت‌شده هستند و پیش‌بینی یا تشخیص پزشکی محسوب نمی‌شوند.</string>
+
+
+    <string name="pregnancy_setup_title">حالت بارداری</string>
+    <string name="pregnancy_setup_subtitle">بیایید مسیر بارداری شما را شخصی‌سازی کنیم.</string>
+    <string name="pregnancy_setup_hero_title">شروع یک مسیر جدید</string>
+    <string name="pregnancy_setup_hero_description">اولین روز آخرین قاعدگی خود را وارد کنید تا سن بارداری و تاریخ تخمینی زایمان محاسبه شود.</string>
+    <string name="pregnancy_lmp_label">اولین روز آخرین قاعدگی</string>
+    <string name="pregnancy_lmp_helper">تاریخ اولین روز شروع آخرین پریود خود را انتخاب کنید.</string>
+    <string name="pregnancy_due_date_label">تاریخ تخمینی زایمان</string>
+    <string name="pregnancy_due_date_estimated">این تاریخ بر اساس یک دوره بارداری ۲۸۰ روزه محاسبه شده است.</string>
+    <string name="pregnancy_setup_disclaimer">این تاریخ صرفاً تخمینی است و تشخیص پزشکی محسوب نمی‌شود. پزشک می‌تواند بر اساس سوابق پزشکی و سونوگرافی آن را تأیید یا اصلاح کند.</string>
+    <string name="pregnancy_activate_button">فعال‌سازی حالت بارداری</string>
+    <string name="pregnancy_saving">در حال ذخیره‌سازی...</string>
+    <string name="pregnancy_already_active">حالت بارداری از قبل فعال است.</string>
+    <string name="pregnancy_open_dashboard">مشاهده داشبورد بارداری</string>
+    <string name="pregnancy_error_future_date">تاریخ انتخاب‌شده نمی‌تواند در آینده باشد.</string>
+    <string name="pregnancy_error_generic">مشکلی رخ داد. لطفاً دوباره تلاش کنید.</string>
+    <string name="pregnancy_action_confirm">تأیید</string>
+    <string name="pregnancy_action_cancel">انصراف</string>
+
+
+    <string name="pregnancy_dashboard_title">داشبورد بارداری</string>
+    <string name="pregnancy_dashboard_loading">در حال دریافت اطلاعات بارداری...</string>
+    <string name="pregnancy_current_progress">وضعیت فعلی بارداری</string>
+    <string name="pregnancy_week_day_format">هفته %1$d · روز %2$d</string>
+    <string name="pregnancy_progress_percentage">%1$d٪ تکمیل شده</string>
+    <string name="pregnancy_progress_caption">مسیر تخمینی بارداری تا پایان ۴۰ هفته</string>
+    <string name="pregnancy_days_remaining">%1$d روز تا تاریخ تخمینی زایمان</string>
+    <string name="pregnancy_due_today">امروز تاریخ تخمینی زایمان است</string>
+    <string name="pregnancy_due_date_passed">%1$d روز از تاریخ تخمینی زایمان گذشته است</string>
+    <string name="pregnancy_dashboard_disclaimer">زمان‌بندی بارداری تخمینی است. سن واقعی بارداری و زمان زایمان ممکن است متفاوت باشد. توصیه‌های پزشک خود را دنبال کنید.</string>
+    <string name="pregnancy_paused_title">حالت بارداری متوقف شده است</string>
+    <string name="pregnancy_paused_description">اطلاعات بارداری شما حفظ شده و همچنان در دسترس است. هر زمان بخواهید می‌توانید این حالت را دوباره فعال کنید.</string>
+    <string name="pregnancy_resume_button">فعال‌سازی مجدد حالت بارداری</string>
+    <string name="pregnancy_pause_button">توقف حالت بارداری</string>
+    <string name="pregnancy_empty_title">مسیر بارداری شما از اینجا شروع می‌شود</string>
+    <string name="pregnancy_empty_description">اطلاعات بارداری را ثبت کنید تا وضعیت و پیشرفت آن نمایش داده شود.</string>
+    <string name="pregnancy_setup_button">تنظیم حالت بارداری</string>
+
 </resources>

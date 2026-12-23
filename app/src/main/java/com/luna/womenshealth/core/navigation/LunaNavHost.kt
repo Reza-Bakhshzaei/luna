@@ -201,7 +201,22 @@ private fun LunaInsightsScreen(
             dailyLogs = dailyLogState.dailyLogs
         )
 
+        Spacer(modifier = Modifier.height(20.dp))
+
+        com.luna.womenshealth.feature.insights.DailyLogTrendChart(
+            dailyLogs = dailyLogState.dailyLogs,
+            language = language
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        com.luna.womenshealth.feature.insights.CycleSymptomPatternCard(
+            cycles = cycleState.cycles,
+            dailyLogs = dailyLogState.dailyLogs
+        )
+        
         Spacer(modifier = Modifier.height(24.dp))
+
     }
 }
 
