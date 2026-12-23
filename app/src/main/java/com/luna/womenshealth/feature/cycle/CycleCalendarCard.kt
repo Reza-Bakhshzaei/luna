@@ -20,6 +20,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -40,10 +41,10 @@ import com.luna.womenshealth.core.localization.LunaDateFormatter
 import com.luna.womenshealth.core.localization.LunaJalaliCalendar
 import com.luna.womenshealth.core.localization.LunaJalaliCalendar.toPersianDigits
 import com.luna.womenshealth.data.local.entity.CycleRecord
+import com.luna.womenshealth.data.local.entity.DailyLog
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import com.luna.womenshealth.data.local.entity.DailyLog
 
 private enum class CalendarDayKind {
     NONE,
@@ -59,7 +60,8 @@ fun CycleCalendarCard(
     language: String,
     dailyLogDates: Set<LocalDate> = emptySet(),
     selectedDailyLog: DailyLog? = null,
-    onDateClick: (LocalDate) -> Unit
+    onDateSelected: (LocalDate) -> Unit,
+    onOpenDailyLog: (LocalDate) -> Unit
 ) {
     val today = remember { LocalDate.now() }
 
@@ -76,6 +78,10 @@ fun CycleCalendarCard(
     }
 
     val isPersian = language == AppLanguage.PERSIAN
+
+    val currentDailyLog = selectedDailyLog?.takeIf {
+        it.date == selectedDate
+    }
 
     val monthTitle = if (isPersian) {
         val jalali = LunaJalaliCalendar.fromGregorian(monthStart)
@@ -146,9 +152,7 @@ fun CycleCalendarCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(
-            defaultElevation = 1.dp
-        )
+        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Column(
             modifier = Modifier.padding(18.dp)
@@ -186,6 +190,7 @@ fun CycleCalendarCard(
                         )
                         monthStart = newMonth
                         selectedDate = newMonth
+                        onDateSelected(newMonth)
                     }
                 )
 
@@ -207,15 +212,14 @@ fun CycleCalendarCard(
                         )
                         monthStart = newMonth
                         selectedDate = newMonth
+                        onDateSelected(newMonth)
                     }
                 )
             }
 
             Spacer(modifier = Modifier.height(18.dp))
 
-            Row(
-                modifier = Modifier.fillMaxWidth()
-            ) {
+            Row(modifier = Modifier.fillMaxWidth()) {
                 weekdays.forEach { weekday ->
                     Box(
                         modifier = Modifier.weight(1f),
@@ -234,9 +238,7 @@ fun CycleCalendarCard(
             Spacer(modifier = Modifier.height(10.dp))
 
             calendarDays.chunked(7).forEach { week ->
-                Row(
-                    modifier = Modifier.fillMaxWidth()
-                ) {
+                Row(modifier = Modifier.fillMaxWidth()) {
                     week.forEach { date ->
                         if (date == null) {
                             Spacer(
@@ -253,16 +255,19 @@ fun CycleCalendarCard(
 
                             val displayDay = if (isPersian) {
                                 LunaJalaliCalendar
-                                    .fromGregorian(date).day.toString().toPersianDigits()
+                                    .fromGregorian(date)
+                                    .day
+                                    .toString()
+                                    .toPersianDigits()
                             } else {
-                                date.dayOfMonth
+                                date.dayOfMonth.toString()
                             }
 
                             CalendarDayCell(
                                 modifier = Modifier
                                     .weight(1f)
                                     .aspectRatio(1f),
-                                day = displayDay.toString(),
+                                day = displayDay,
                                 kind = kind,
                                 isSelected = date == selectedDate,
                                 isToday = date == today,
@@ -270,7 +275,7 @@ fun CycleCalendarCard(
                                 hasDailyLog = date in dailyLogDates,
                                 onClick = {
                                     selectedDate = date
-                                    onDateClick(date)
+                                    onDateSelected(date)
                                 }
                             )
                         }
@@ -331,23 +336,45 @@ fun CycleCalendarCard(
                 }
             }
 
+            Spacer(modifier = Modifier.height(12.dp))
 
-            if (selectedDailyLog != null) {
-                Spacer(modifier = Modifier.height(12.dp))
-
+            if (currentDailyLog != null) {
                 DailyLogSummaryCard(
-                    log = selectedDailyLog
+                    log = currentDailyLog,
+                    onEditClick = {
+                        onOpenDailyLog(selectedDate)
+                    }
                 )
             } else {
-                Spacer(modifier = Modifier.height(12.dp))
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant.copy(
+                                alpha = 0.45f
+                            )
+                        )
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.calendar_daily_log_empty),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
 
-                Text(
-                    text = stringResource(R.string.calendar_daily_log_empty),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                    TextButton(
+                        onClick = {
+                            onOpenDailyLog(selectedDate)
+                        }
+                    ) {
+                        Text(
+                            text = stringResource(R.string.calendar_daily_log_add)
+                        )
+                    }
+                }
             }
-
 
             Spacer(modifier = Modifier.height(10.dp))
 
@@ -360,11 +387,10 @@ fun CycleCalendarCard(
     }
 }
 
-
-
 @Composable
 private fun DailyLogSummaryCard(
-    log: DailyLog
+    log: DailyLog,
+    onEditClick: () -> Unit
 ) {
     val bleedingLabel = when (log.bleedingIntensity) {
         "NONE" -> stringResource(R.string.daily_log_none)
@@ -453,9 +479,7 @@ private fun DailyLogSummaryCard(
         }
 
         if (symptomLabels.isNotEmpty()) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(R.string.calendar_daily_log_symptoms),
                     style = MaterialTheme.typography.bodySmall,
@@ -471,9 +495,7 @@ private fun DailyLogSummaryCard(
         }
 
         log.note?.takeIf { it.isNotBlank() }?.let { note ->
-            Column(
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
                     text = stringResource(R.string.calendar_daily_log_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -486,6 +508,15 @@ private fun DailyLogSummaryCard(
                     color = MaterialTheme.colorScheme.onSurface
                 )
             }
+        }
+
+        TextButton(
+            onClick = onEditClick,
+            modifier = Modifier.align(Alignment.End)
+        ) {
+            Text(
+                text = stringResource(R.string.calendar_daily_log_edit)
+            )
         }
     }
 }
@@ -564,8 +595,7 @@ private fun CalendarDayCell(
         CalendarDayKind.OVULATION ->
             MaterialTheme.colorScheme.tertiaryContainer
 
-        CalendarDayKind.NONE ->
-            Color.Transparent
+        CalendarDayKind.NONE -> Color.Transparent
     }
 
     val textColor = when (kind) {
@@ -602,9 +632,9 @@ private fun CalendarDayCell(
                 }
             )
             .clickable(
-            enabled = isEnabled,
-            onClick = onClick
-        ),
+                enabled = isEnabled,
+                onClick = onClick
+            ),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -614,9 +644,10 @@ private fun CalendarDayCell(
             Text(
                 text = day,
                 fontSize = 13.sp,
-                fontWeight = when {
-                    isSelected || isToday -> FontWeight.Bold
-                    else -> FontWeight.Normal
+                fontWeight = if (isSelected || isToday) {
+                    FontWeight.Bold
+                } else {
+                    FontWeight.Normal
                 },
                 color = if (isEnabled) {
                     textColor
@@ -653,9 +684,7 @@ private fun CalendarDayCell(
 
 @Composable
 private fun CalendarLegend() {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)

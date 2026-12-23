@@ -184,4 +184,29 @@
     <string name="calendar_daily_log_symptoms" translatable="false">Symptoms</string>
     <string name="calendar_daily_log_note" translatable="false">Notes</string>
 
+    <string name="calendar_daily_log_add_hint" translatable="false">Tap to add a daily journal entry</string>
+    <string name="calendar_daily_log_edit_hint" translatable="false">Tap to view or edit this entry</string>
+
+    <string name="calendar_daily_log_add" translatable="false">Add daily report</string>
+    <string name="calendar_daily_log_edit" translatable="false">Edit daily report</string>
+
+    <string name="statistics_title" translatable="false">Cycle Statistics</string>
+    <string name="statistics_subtitle" translatable="false">Understand your cycle patterns through your recorded history.</string>
+    <string name="statistics_average_cycle" translatable="false">Average cycle</string>
+    <string name="statistics_average_period" translatable="false">Average period</string>
+    <string name="statistics_shortest_cycle" translatable="false">Shortest cycle</string>
+    <string name="statistics_longest_cycle" translatable="false">Longest cycle</string>
+    <string name="statistics_days_value" translatable="false">%1$d days</string>
+    <string name="statistics_not_available" translatable="false">Not available</string>
+    <string name="statistics_chart_title" translatable="false">Cycle length history</string>
+    <string name="statistics_chart_empty" translatable="false">Not enough valid cycle data to display the chart yet.</string>
+    <string name="statistics_valid_intervals" translatable="false">%1$d valid intervals</string>
+    <string name="statistics_completed_periods" translatable="false">%1$d completed periods</string>
+    <string name="statistics_confidence_insufficient" translatable="false">Not enough data</string>
+    <string name="statistics_confidence_limited" translatable="false">Limited data</string>
+    <string name="statistics_confidence_moderate" translatable="false">Moderate data</string>
+    <string name="statistics_confidence_good" translatable="false">Good data</string>
+    <string name="statistics_disclaimer" translatable="false">Statistics are based on recorded cycles and are not a medical diagnosis or a guarantee of future cycle dates.</string>
+
+
 </resources>

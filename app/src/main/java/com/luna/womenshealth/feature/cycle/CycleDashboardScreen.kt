@@ -171,12 +171,22 @@ fun CycleDashboardScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
+        CycleStatisticsCard(
+            cycles = state.cycles,
+            language = language
+        )
+
+        Spacer(modifier = Modifier.height(20.dp))
+
         CycleCalendarCard(
             cycles = state.cycles,
             language = language,
             dailyLogDates = loggedDates,
             selectedDailyLog = dailyLogState.dailyLog,
-            onDateClick = { selectedDate ->
+            onDateSelected = { selectedDate ->
+                dailyLogViewModel.selectDate(selectedDate)
+            },
+            onOpenDailyLog = { selectedDate ->
                 dailyLogViewModel.selectDate(selectedDate)
                 showDailyLogScreen = true
             }
