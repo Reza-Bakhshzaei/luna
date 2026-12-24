@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.luna.womenshealth.R
+import com.luna.womenshealth.data.local.entity.PregnancyAppointment
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset

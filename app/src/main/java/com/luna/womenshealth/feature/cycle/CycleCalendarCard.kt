@@ -146,17 +146,8 @@ fun CycleCalendarCard(
         prediction = prediction
     )
 
-    val excludedEventTypes = setOf(
-        CalendarEventType.PERIOD,
-        CalendarEventType.PREDICTED_PERIOD,
-        CalendarEventType.FERTILE_WINDOW,
-        CalendarEventType.OVULATION,
-        CalendarEventType.DAILY_LOG
-    )
-
     val selectedEvents = events.filter { event ->
-        event.containsDate(selectedDate) &&
-                event.type !in excludedEventTypes
+        event.containsDate(selectedDate)
     }
 
     Card(
@@ -277,7 +268,6 @@ fun CycleCalendarCard(
                             }
 
                             val eventTypes = events
-                                .filter { it.type !in excludedEventTypes }
                                 .filter { it.containsDate(date) }
                                 .map { it.type }
                                 .distinct()
@@ -677,15 +667,6 @@ private fun calendarEventColor(type: CalendarEventType): Color {
 
         CalendarEventType.PREGNANCY_MILESTONE ->
             MaterialTheme.colorScheme.tertiary
-
-        CalendarEventType.REMINDER ->
-            MaterialTheme.colorScheme.error
-
-        CalendarEventType.DAILY_LOG ->
-            MaterialTheme.colorScheme.tertiary
-
-        else ->
-            MaterialTheme.colorScheme.outline
     }
 }
 
@@ -854,6 +835,55 @@ private fun CalendarLegend() {
                 text = stringResource(R.string.calendar_legend_ovulation)
             )
         }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            EventLegendItem(
+                modifier = Modifier.weight(1f),
+                type = CalendarEventType.PREGNANCY_APPOINTMENT,
+                text = stringResource(R.string.calendar_event_appointment)
+            )
+
+            EventLegendItem(
+                modifier = Modifier.weight(1f),
+                type = CalendarEventType.PREGNANCY_WEEK,
+                text = stringResource(R.string.calendar_event_pregnancy_week)
+            )
+
+            EventLegendItem(
+                modifier = Modifier.weight(1f),
+                type = CalendarEventType.PREGNANCY_MILESTONE,
+                text = stringResource(R.string.calendar_event_pregnancy_milestone)
+            )
+        }
+    }
+}
+
+@Composable
+private fun EventLegendItem(
+    modifier: Modifier,
+    type: CalendarEventType,
+    text: String
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(6.dp)
+                .clip(CircleShape)
+                .background(calendarEventColor(type))
+        )
+
+        Text(
+            text = text,
+            fontSize = 9.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
     }
 }
 
@@ -988,23 +1018,5 @@ private fun CalendarEventType.calendarTitleResource(): Int {
 
         CalendarEventType.PREGNANCY_APPOINTMENT ->
             R.string.calendar_event_appointment
-
-        CalendarEventType.REMINDER ->
-            R.string.calendar_event_reminder
-
-        CalendarEventType.DAILY_LOG ->
-            R.string.calendar_daily_log_title
-
-        CalendarEventType.PERIOD ->
-            R.string.calendar_legend_period
-
-        CalendarEventType.PREDICTED_PERIOD ->
-            R.string.calendar_legend_predicted
-
-        CalendarEventType.FERTILE_WINDOW ->
-            R.string.calendar_legend_fertile
-
-        CalendarEventType.OVULATION ->
-            R.string.calendar_legend_ovulation
     }
 }

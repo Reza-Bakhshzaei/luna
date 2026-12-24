@@ -1,7 +1,8 @@
 
 package com.luna.womenshealth.feature.pregnancy
 
-import java.time.LocalDate
+import com.luna.womenshealth.data.local.entity.PregnancyAppointment
+
 
 data class PregnancyAppointmentUiState(
     val appointments: List<PregnancyAppointment> = emptyList(),

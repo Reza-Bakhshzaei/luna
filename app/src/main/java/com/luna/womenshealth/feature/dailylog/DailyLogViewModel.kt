@@ -8,6 +8,7 @@ import com.luna.womenshealth.domain.repository.DailyLogRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -131,6 +132,8 @@ class DailyLogViewModel @Inject constructor(
 
                 repository.saveDailyLog(log)
 
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.update {
                     it.copy(error = DailyLogError.UNKNOWN)
@@ -153,6 +156,8 @@ class DailyLogViewModel @Inject constructor(
 
             try {
                 repository.deleteDailyLog(log)
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.update {
                     it.copy(error = DailyLogError.UNKNOWN)

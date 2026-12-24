@@ -3,9 +3,12 @@ package com.luna.womenshealth.feature.pregnancy
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.luna.womenshealth.core.notifications.PregnancyAppointmentReminderScheduler
+import com.luna.womenshealth.data.local.entity.PregnancyAppointment
+import com.luna.womenshealth.domain.repository.PregnancyAppointmentRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -33,7 +36,10 @@ class PregnancyAppointmentViewModel @Inject constructor(
     private fun observeAppointments() {
         viewModelScope.launch {
             repository.observeAll()
-                .catch {
+                .catch { exception ->
+                    if (exception is CancellationException) {
+                        throw exception
+                    }
                     _uiState.update { state ->
                         state.copy(
                             isLoading = false,
@@ -103,11 +109,11 @@ class PregnancyAppointmentViewModel @Inject constructor(
 
                 val appointmentId = repository.add(appointment)
 
-                reminderScheduler.cancel(appointment.id)
-
-                if (!date.isBefore(LocalDate.now())) {
+                // A reminder is secondary to saving the appointment.
+                // A scheduling failure must not make the user save it twice.
+                runCatching {
                     reminderScheduler.schedule(
-                        appointmentId = appointment.id,
+                        appointmentId = appointmentId,
                         title = cleanTitle,
                         date = date
                     )
@@ -120,6 +126,8 @@ class PregnancyAppointmentViewModel @Inject constructor(
                         error = null
                     )
                 }
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.update {
                     it.copy(
@@ -154,12 +162,6 @@ class PregnancyAppointmentViewModel @Inject constructor(
             return
         }
 
-        _uiState.update {
-            it.copy(
-                error = PregnancyAppointmentError.INVALID_DATE
-            )
-        }
-
         viewModelScope.launch {
             _uiState.update {
                 it.copy(
@@ -178,13 +180,18 @@ class PregnancyAppointmentViewModel @Inject constructor(
 
                 repository.update(updatedAppointment)
 
-                reminderScheduler.cancel(appointment.id)
-
-                reminderScheduler.schedule(
-                    appointmentId = appointment.id,
-                    title = cleanTitle,
-                    date = date
-                )
+                // Past appointments remain editable, but do not receive reminders.
+                runCatching {
+                    if (date.isBefore(LocalDate.now())) {
+                        reminderScheduler.cancel(appointment.id)
+                    } else {
+                        reminderScheduler.schedule(
+                            appointmentId = appointment.id,
+                            title = cleanTitle,
+                            date = date
+                        )
+                    }
+                }
 
                 _uiState.update {
                     it.copy(
@@ -193,6 +200,8 @@ class PregnancyAppointmentViewModel @Inject constructor(
                         error = null
                     )
                 }
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.update {
                     it.copy(
@@ -209,11 +218,15 @@ class PregnancyAppointmentViewModel @Inject constructor(
             try {
                 repository.delete(appointment)
 
-                reminderScheduler.cancel(appointment.id)
+                runCatching {
+                    reminderScheduler.cancel(appointment.id)
+                }
 
                 _uiState.update {
                     it.copy(error = null)
                 }
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.update {
                     it.copy(

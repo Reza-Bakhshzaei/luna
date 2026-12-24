@@ -1,4 +1,5 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
     <string name="app_name">Luna</string>
     <string name="dashboard_greeting">Your wellness space</string>
     <string name="dashboard_title">Hello, Luna</string>
@@ -20,7 +21,6 @@
     <string name="error_invalid_date_range">The end date cannot be before the start date.</string>
     <string name="error_invalid_flow_intensity">The flow intensity value is invalid.</string>
     <string name="error_duplicate_start_date">A cycle with this start date already exists.</string>
-    <string name="error_record_not_found">The requested cycle record could not be found.</string>
     <string name="error_unknown">Something went wrong. Please try again.</string>
 
     <string name="dashboard_overview_subtitle" translatable="false">A little overview of your wellness journey</string>
@@ -43,7 +43,6 @@
     <string name="end_date_label" translatable="false">End date</string>
     <string name="period_has_ended" translatable="false">Period has ended</string>
     <string name="change_date" translatable="false">Change</string>
-    <string name="select_date" translatable="false">Select</string>
     <string name="cancel" translatable="false">Cancel</string>
     <string name="flow_intensity_label" translatable="false">Flow intensity</string>
     <string name="note_optional" translatable="false">Note (optional)</string>
@@ -51,14 +50,12 @@
     <string name="save_period" translatable="false">Save period</string>
     <string name="saving" translatable="false">Saving...</string>
 
-    <string name="settings" translatable="false">Settings</string>
     <string name="settings_title" translatable="false">Preferences</string>
     <string name="settings_subtitle" translatable="false">Make Luna feel like yours.</string>
     <string name="language" translatable="false">App language</string>
     <string name="language_description" translatable="false">Choose the language used throughout Luna.</string>
     <string name="language_english" translatable="false">English</string>
     <string name="language_persian" translatable="false">Persian</string>
-    <string name="language_changed" translatable="false">Language updated</string>
     <string name="settings_save" translatable="false">Save</string>
 
     <string name="cycle_history_title" translatable="false">Previous Cycles</string>
@@ -177,15 +174,10 @@
 
     <string name="daily_journal_title" translatable="false">Daily Journal</string>
     <string name="daily_journal_subtitle" translatable="false">Track your symptoms, mood, energy and daily wellbeing.</string>
-    <string name="back_to_dashboard" translatable="false">Back to dashboard</string>
-
     <string name="calendar_daily_log_title" translatable="false">Daily Health Summary</string>
     <string name="calendar_daily_log_empty" translatable="false">No daily journal entry for this date.</string>
     <string name="calendar_daily_log_symptoms" translatable="false">Symptoms</string>
     <string name="calendar_daily_log_note" translatable="false">Notes</string>
-
-    <string name="calendar_daily_log_add_hint" translatable="false">Tap to add a daily journal entry</string>
-    <string name="calendar_daily_log_edit_hint" translatable="false">Tap to view or edit this entry</string>
 
     <string name="calendar_daily_log_add" translatable="false">Add daily report</string>
     <string name="calendar_daily_log_edit" translatable="false">Edit daily report</string>
@@ -213,8 +205,6 @@
     <string name="nav_journal" translatable="false">Journal</string>
     <string name="nav_insights" translatable="false">Insights</string>
     <string name="nav_settings" translatable="false">Settings</string>
-    <string name="insights_screen_subtitle" translatable="false">Explore your cycle patterns and predictions.</string>
-
     <string name="profile_title" translatable="false">Personal profile</string>
     <string name="profile_description" translatable="false">Personalize your Luna experience.</string>
     <string name="profile_name_label" translatable="false">Your name</string>
@@ -230,9 +220,6 @@
 
     <string name="insights_title" translatable="false">Your Insights</string>
     <string name="insights_subtitle" translatable="false">Understand your cycle and discover patterns over time.</string>
-
-    <string name="insights_prediction_section" translatable="false">Cycle Prediction</string>
-    <string name="insights_prediction_description" translatable="false">Your upcoming cycle and fertility estimates.</string>
 
     <string name="insights_statistics_section" translatable="false">Cycle Statistics</string>
     <string name="insights_statistics_description" translatable="false">Patterns calculated from your recorded cycles.</string>
@@ -383,6 +370,4 @@
     <string name="calendar_event_pregnancy_week" translatable="false">Pregnancy week</string>
     <string name="calendar_event_pregnancy_milestone" translatable="false">Pregnancy milestone</string>
     <string name="calendar_event_appointment" translatable="false">Medical appointment</string>
-    <string name="calendar_event_reminder" translatable="false">Health reminder</string>
-
-</resources>
+    <string name="calendar_event_pregnancy_week_format">Week %1$s of pregnancy</string><string name="calendar_event_second_trimester">Second trimester begins</string><string name="calendar_event_third_trimester">Third trimester begins</string><string name="calendar_event_due_date">Estimated due date</string></resources>

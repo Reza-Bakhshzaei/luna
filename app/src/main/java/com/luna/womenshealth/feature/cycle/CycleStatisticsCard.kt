@@ -27,14 +27,8 @@ import com.luna.womenshealth.R
 import com.luna.womenshealth.core.localization.AppLanguage
 import com.luna.womenshealth.core.localization.LunaJalaliCalendar.toPersianDigits
 import com.luna.womenshealth.data.local.entity.CycleRecord
-import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import kotlin.math.roundToInt
-
-private data class CycleInterval(
-    val startDate: LocalDate,
-    val lengthDays: Int
-)
 
 private data class CycleStatistics(
     val averageCycleLength: Int?,
@@ -49,46 +43,12 @@ private data class CycleStatistics(
 private object CycleStatisticsEngine {
 
     fun calculate(cycles: List<CycleRecord>): CycleStatistics {
-        val sortedCycles = cycles.sortedBy { it.startDate }
+        val sortedCycles = cycles
+            .distinctBy { it.id }
+            .sortedBy { it.startDate }
 
-        val validIntervals = sortedCycles
-            .zipWithNext()
-            .mapNotNull { (previous, next) ->
-
-                val previousEnd = previous.endDate
-                    ?: return@mapNotNull null
-
-                if (previousEnd.isBefore(previous.startDate)) {
-                    return@mapNotNull null
-                }
-
-                if (!next.startDate.isAfter(previousEnd)) {
-                    return@mapNotNull null
-                }
-
-                val gapDays = ChronoUnit.DAYS.between(
-                    previousEnd,
-                    next.startDate
-                )
-
-                if (gapDays < 14) {
-                    return@mapNotNull null
-                }
-
-                val cycleLength = ChronoUnit.DAYS.between(
-                    previous.startDate,
-                    next.startDate
-                ).toInt()
-
-                if (cycleLength <= 0) {
-                    return@mapNotNull null
-                }
-
-                CycleInterval(
-                    startDate = previous.startDate,
-                    lengthDays = cycleLength
-                )
-            }
+        val validIntervals = CycleHistoryAnalyzer
+            .completedIntervals(sortedCycles)
 
         val completedPeriodDurations = sortedCycles.mapNotNull { cycle ->
             val endDate = cycle.endDate

@@ -17,12 +17,6 @@ class DailyLogRepositoryImpl @Inject constructor(
         )
     }
 
-    override suspend fun updateDailyLog(log: DailyLog) {
-        dailyLogDao.update(
-            log.copy(updatedAt = System.currentTimeMillis())
-        )
-    }
-
     override suspend fun deleteDailyLog(log: DailyLog) {
         dailyLogDao.delete(log)
     }
@@ -39,14 +33,4 @@ class DailyLogRepositoryImpl @Inject constructor(
         return dailyLogDao.observeAll()
     }
 
-    override fun observeDailyLogsBetween(
-        startDate: LocalDate,
-        endDate: LocalDate
-    ): Flow<List<DailyLog>> {
-        return dailyLogDao.observeBetween(startDate, endDate)
-    }
-
-    override suspend fun getDailyLogCount(): Int {
-        return dailyLogDao.getCount()
-    }
 }

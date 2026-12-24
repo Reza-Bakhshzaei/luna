@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
 
     <string name="app_name">لونا</string>
@@ -23,7 +23,6 @@
     <string name="error_invalid_date_range">تاریخ پایان نمی‌تواند قبل از تاریخ شروع باشد.</string>
     <string name="error_invalid_flow_intensity">مقدار شدت خون‌ریزی معتبر نیست.</string>
     <string name="error_duplicate_start_date">چرخه‌ای با این تاریخ شروع قبلاً ثبت شده است.</string>
-    <string name="error_record_not_found">اطلاعات چرخه موردنظر پیدا نشد.</string>
     <string name="error_unknown">مشکلی رخ داد. لطفاً دوباره تلاش کن.</string>
 
     <string name="dashboard_overview_subtitle">نگاهی کوتاه به مسیر سلامتی تو</string>
@@ -46,7 +45,6 @@
     <string name="end_date_label">تاریخ پایان</string>
     <string name="period_has_ended">قاعدگی به پایان رسیده است</string>
     <string name="change_date">تغییر</string>
-    <string name="select_date">انتخاب</string>
     <string name="cancel">انصراف</string>
     <string name="flow_intensity_label">شدت خون‌ریزی</string>
     <string name="note_optional">یادداشت (اختیاری)</string>
@@ -54,14 +52,12 @@
     <string name="save_period">ذخیره قاعدگی</string>
     <string name="saving">در حال ذخیره...</string>
 
-    <string name="settings">تنظیمات</string>
     <string name="settings_title">تنظیمات لونا</string>
     <string name="settings_subtitle">لونا را مطابق سلیقه خودت تنظیم کن.</string>
     <string name="language">زبان برنامه</string>
     <string name="language_description">زبان مورد استفاده در تمام بخش‌های لونا را انتخاب کن.</string>
     <string name="language_english">English</string>
     <string name="language_persian">فارسی</string>
-    <string name="language_changed">زبان برنامه تغییر کرد</string>
     <string name="settings_save">ذخیره</string>
 
     <string name="cycle_history_title">سوابق چرخه‌ها</string>
@@ -180,15 +176,10 @@
 
     <string name="daily_journal_title">گزارش روزانه</string>
     <string name="daily_journal_subtitle">علائم، خلق‌وخو، انرژی و وضعیت روزانه خود را ثبت کن.</string>
-    <string name="back_to_dashboard">بازگشت به داشبورد</string>
-
     <string name="calendar_daily_log_title">خلاصه وضعیت روزانه</string>
     <string name="calendar_daily_log_empty">برای این روز گزارشی ثبت نشده است.</string>
     <string name="calendar_daily_log_symptoms">علائم</string>
     <string name="calendar_daily_log_note">یادداشت</string>
-
-    <string name="calendar_daily_log_add_hint">برای ثبت گزارش روزانه لمس کن</string>
-    <string name="calendar_daily_log_edit_hint">برای مشاهده یا ویرایش گزارش لمس کن</string>
 
     <string name="calendar_daily_log_add">ثبت گزارش روزانه</string>
     <string name="calendar_daily_log_edit">ویرایش گزارش روزانه</string>
@@ -216,8 +207,6 @@
     <string name="nav_journal">گزارش روزانه</string>
     <string name="nav_insights">بینش‌ها</string>
     <string name="nav_settings">تنظیمات</string>
-    <string name="insights_screen_subtitle">الگوها و پیش‌بینی‌های چرخه خود را بررسی کن.</string>
-
     <string name="profile_title">پروفایل شخصی</string>
     <string name="profile_description">تجربه Luna را مطابق سلیقه خودت شخصی‌سازی کن.</string>
     <string name="profile_name_label">نام شما</string>
@@ -233,9 +222,6 @@
 
     <string name="insights_title">تحلیل چرخه</string>
     <string name="insights_subtitle">چرخه خود را بهتر بشناس و الگوهای آن را در طول زمان بررسی کن.</string>
-
-    <string name="insights_prediction_section">پیش‌بینی چرخه</string>
-    <string name="insights_prediction_description">برآورد چرخه بعدی و بازه باروری شما.</string>
 
     <string name="insights_statistics_section">آمار چرخه</string>
     <string name="insights_statistics_description">الگوهای محاسبه‌شده بر اساس چرخه‌های ثبت‌شده.</string>
@@ -386,6 +372,4 @@
     <string name="calendar_event_pregnancy_week">هفته بارداری</string>
     <string name="calendar_event_pregnancy_milestone">مناسبت بارداری</string>
     <string name="calendar_event_appointment">قرار پزشکی</string>
-    <string name="calendar_event_reminder">یادآوری سلامت</string>
-
-</resources>
+    <string name="calendar_event_pregnancy_week_format">هفته %1$s بارداری</string><string name="calendar_event_second_trimester">شروع سه‌ماهه دوم</string><string name="calendar_event_third_trimester">شروع سه‌ماهه سوم</string><string name="calendar_event_due_date">تاریخ تخمینی زایمان</string></resources>

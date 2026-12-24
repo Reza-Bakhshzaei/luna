@@ -8,8 +8,6 @@ interface DailyLogRepository {
 
     suspend fun saveDailyLog(log: DailyLog)
 
-    suspend fun updateDailyLog(log: DailyLog)
-
     suspend fun deleteDailyLog(log: DailyLog)
 
     suspend fun getDailyLog(date: LocalDate): DailyLog?
@@ -18,10 +16,4 @@ interface DailyLogRepository {
 
     fun observeAllDailyLogs(): Flow<List<DailyLog>>
 
-    fun observeDailyLogsBetween(
-        startDate: LocalDate,
-        endDate: LocalDate
-    ): Flow<List<DailyLog>>
-
-    suspend fun getDailyLogCount(): Int
 }

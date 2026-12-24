@@ -29,24 +29,4 @@ interface CycleDao {
     )
     fun observeAll(): Flow<List<CycleRecord>>
 
-    @Query(
-        """
-        SELECT * FROM cycle_records
-        WHERE id = :id
-        LIMIT 1
-        """
-    )
-    suspend fun getById(id: Long): CycleRecord?
-
-    @Query(
-        """
-        SELECT * FROM cycle_records
-        ORDER BY startDate DESC
-        LIMIT 1
-        """
-    )
-    suspend fun getLatest(): CycleRecord?
-
-    @Query("SELECT COUNT(*) FROM cycle_records")
-    suspend fun getCount(): Int
 }

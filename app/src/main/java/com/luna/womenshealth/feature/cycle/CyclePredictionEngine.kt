@@ -55,22 +55,10 @@ object CyclePredictionEngine {
             .distinctBy { it.id }
             .sortedBy { it.startDate }
 
-        val validIntervals = orderedCycles
-            .zipWithNext()
-            .mapNotNull { (previous, next) ->
-                val previousEnd = previous.endDate ?: return@mapNotNull null
-                val daysBetweenEndAndNextStart =
-                    ChronoUnit.DAYS.between(previousEnd, next.startDate)
-
-                if (daysBetweenEndAndNextStart < 14) {
-                    return@mapNotNull null
-                }
-
-                val cycleLength = ChronoUnit.DAYS
-                    .between(previous.startDate, next.startDate)
-                    .toInt()
-
-                cycleLength.takeIf {
+        val validIntervals = CycleHistoryAnalyzer
+            .completedIntervals(orderedCycles)
+            .mapNotNull { interval ->
+                interval.lengthDays.takeIf {
                     it in MIN_VALID_CYCLE_LENGTH_DAYS..MAX_VALID_CYCLE_LENGTH_DAYS
                 }
             }

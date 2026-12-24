@@ -3,8 +3,8 @@ package com.luna.womenshealth.feature.cycle
 import java.time.LocalDate
 
 /**
- * A unified event model used by the main Luna calendar.
- * All dates are stored as Gregorian LocalDate.
+ * Calendar annotations backed by persisted pregnancy data.
+ * All dates use Gregorian LocalDate.
  */
 data class CalendarEvent(
     val id: String,
@@ -20,13 +20,7 @@ data class CalendarEvent(
 }
 
 enum class CalendarEventType {
-    PERIOD,
-    PREDICTED_PERIOD,
-    FERTILE_WINDOW,
-    OVULATION,
     PREGNANCY_WEEK,
     PREGNANCY_MILESTONE,
-    PREGNANCY_APPOINTMENT,
-    REMINDER,
-    DAILY_LOG
+    PREGNANCY_APPOINTMENT
 }

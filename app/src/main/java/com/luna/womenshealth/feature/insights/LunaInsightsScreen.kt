@@ -1,32 +1,30 @@
-
 package com.luna.womenshealth.feature.insights
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.luna.womenshealth.R
-import com.luna.womenshealth.feature.cycle.CyclePredictionCard
 import com.luna.womenshealth.feature.cycle.CycleStatisticsCard
 import com.luna.womenshealth.feature.cycle.CycleViewModel
+import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
 
 @Composable
 fun LunaInsightsScreen(
     cycleViewModel: CycleViewModel,
+    dailyLogViewModel: DailyLogViewModel,
     language: String
 ) {
-    val state by cycleViewModel.uiState.collectAsState()
+    val cycleState by cycleViewModel.uiState.collectAsState()
+    val dailyLogState by dailyLogViewModel.uiState.collectAsState()
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -37,10 +35,7 @@ fun LunaInsightsScreen(
         verticalArrangement = Arrangement.spacedBy(20.dp)
     ) {
         item {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 4.dp),
+            androidx.compose.foundation.layout.Column(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 Text(
@@ -59,20 +54,6 @@ fun LunaInsightsScreen(
 
         item {
             SectionHeading(
-                title = stringResource(R.string.insights_prediction_section),
-                subtitle = stringResource(R.string.insights_prediction_description)
-            )
-        }
-
-        item {
-            CyclePredictionCard(
-                cycles = state.cycles,
-                language = language
-            )
-        }
-
-        item {
-            SectionHeading(
                 title = stringResource(R.string.insights_statistics_section),
                 subtitle = stringResource(R.string.insights_statistics_description)
             )
@@ -80,8 +61,28 @@ fun LunaInsightsScreen(
 
         item {
             CycleStatisticsCard(
-                cycles = state.cycles,
+                cycles = cycleState.cycles,
                 language = language
+            )
+        }
+
+        item {
+            DailyLogInsightsCard(
+                dailyLogs = dailyLogState.dailyLogs
+            )
+        }
+
+        item {
+            DailyLogTrendChart(
+                dailyLogs = dailyLogState.dailyLogs,
+                language = language
+            )
+        }
+
+        item {
+            CycleSymptomPatternCard(
+                cycles = cycleState.cycles,
+                dailyLogs = dailyLogState.dailyLogs
             )
         }
     }
@@ -92,7 +93,7 @@ private fun SectionHeading(
     title: String,
     subtitle: String
 ) {
-    Column(
+    androidx.compose.foundation.layout.Column(
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Text(

@@ -48,64 +48,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
-import androidx.compose.material3.IconButton
-import androidx.activity.compose.BackHandler
-import androidx.compose.material3.TextButton
 import com.luna.womenshealth.core.localization.LunaJalaliCalendar.toPersianDigits
-import com.luna.womenshealth.feature.dailylog.DailyLogScreen
-import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
 
 @Composable
 fun CycleDashboardScreen(
     viewModel: CycleViewModel,
-    dailyLogViewModel: DailyLogViewModel,
     userName: String = "",
     onOpenSettings: () -> Unit = {},
-    onOpenPregnancy: () -> Unit = {}
+    onOpenPregnancy: () -> Unit = {},
+    onOpenJournal: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val language = remember(context) { AppLanguage.getLanguage(context) }
-
-    var showDailyLogScreen by remember {
-        mutableStateOf(false)
-    }
-
-    BackHandler(enabled = showDailyLogScreen) {
-        showDailyLogScreen = false
-    }
-
-    if (showDailyLogScreen) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
-                .windowInsetsPadding(WindowInsets.statusBars)
-        ) {
-            TextButton(
-                onClick = {
-                    showDailyLogScreen = false
-                },
-                modifier = Modifier.padding(horizontal = 12.dp)
-            ) {
-                Text(
-                    text = stringResource(R.string.back_to_dashboard)
-                )
-            }
-
-            Box(
-                modifier = Modifier.weight(1f)
-            ) {
-                DailyLogScreen(
-                    viewModel = dailyLogViewModel,
-                    language = language
-                )
-            }
-        }
-
-        return
-    }
-
 
     val sortedCycles = state.cycles.sortedByDescending { it.startDate }
     val latestCycle = sortedCycles.firstOrNull()
@@ -121,15 +76,6 @@ fun CycleDashboardScreen(
     var cycleToEdit by remember {
         mutableStateOf<CycleRecord?>(null)
     }
-
-    val dailyLogState by dailyLogViewModel.uiState.collectAsState()
-
-    val loggedDates = remember(dailyLogState.dailyLogs) {
-        dailyLogState.dailyLogs
-            .map { it.date }
-            .toSet()
-    }
-
 
     val background = MaterialTheme.colorScheme.background
     val primary = MaterialTheme.colorScheme.primary
@@ -221,35 +167,10 @@ fun CycleDashboardScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        CycleStatisticsCard(
-            cycles = state.cycles,
-            language = language
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        CycleCalendarCard(
-            cycles = state.cycles,
-            language = language,
-            dailyLogDates = loggedDates,
-            selectedDailyLog = dailyLogState.dailyLog,
-            onDateSelected = { selectedDate ->
-                dailyLogViewModel.selectDate(selectedDate)
-            },
-            onOpenDailyLog = { selectedDate ->
-                dailyLogViewModel.selectDate(selectedDate)
-                showDailyLogScreen = true
-            }
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .clickable {
-                    showDailyLogScreen = true
-                },
+                .clickable(onClick = onOpenJournal),
             shape = RoundedCornerShape(22.dp),
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.secondaryContainer
@@ -962,9 +883,6 @@ private fun ErrorCard(
 
         CycleError.DUPLICATE_START_DATE ->
             stringResource(R.string.error_duplicate_start_date)
-
-        CycleError.RECORD_NOT_FOUND ->
-            stringResource(R.string.error_record_not_found)
 
         CycleError.UNKNOWN ->
             stringResource(R.string.error_unknown)

@@ -23,10 +23,6 @@ class CycleViewModel @Inject constructor(
     private val repository: CycleRepository
 ) : ViewModel() {
 
-    companion object {
-        private const val MINIMUM_GAP_DAYS = 14
-    }
-
     private val _uiState = MutableStateFlow(CycleUiState())
 
     val uiState: StateFlow<CycleUiState> = _uiState.asStateFlow()
@@ -227,7 +223,7 @@ class CycleViewModel @Inject constructor(
                 candidate.startDate
             )
 
-            if (gapDays < MINIMUM_GAP_DAYS) {
+            if (gapDays < CycleRules.MINIMUM_GAP_DAYS) {
                 setError(CycleError.MINIMUM_GAP_NOT_MET)
                 return false
             }
@@ -249,7 +245,7 @@ class CycleViewModel @Inject constructor(
                 nextCycle.startDate
             )
 
-            if (gapDays < MINIMUM_GAP_DAYS) {
+            if (gapDays < CycleRules.MINIMUM_GAP_DAYS) {
                 setError(CycleError.MINIMUM_GAP_NOT_MET)
                 return false
             }

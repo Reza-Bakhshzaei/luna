@@ -19,7 +19,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.luna.womenshealth.R
-import com.luna.womenshealth.core.localization.AppLanguage
 import com.luna.womenshealth.core.localization.LunaDateFormatter
 import com.luna.womenshealth.data.local.entity.CycleRecord
 import java.time.LocalDate

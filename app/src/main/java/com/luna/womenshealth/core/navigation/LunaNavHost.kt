@@ -12,7 +12,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -27,15 +26,13 @@ import androidx.navigation.compose.rememberNavController
 import com.luna.womenshealth.R
 import com.luna.womenshealth.core.preferences.LunaThemeMode
 import com.luna.womenshealth.feature.cycle.CycleCalendarCard
+import com.luna.womenshealth.feature.cycle.CalendarEvent
+import com.luna.womenshealth.feature.cycle.CalendarEventType
 import com.luna.womenshealth.feature.cycle.CycleDashboardScreen
-import com.luna.womenshealth.feature.cycle.CyclePredictionCard
-import com.luna.womenshealth.feature.cycle.CycleStatisticsCard
 import com.luna.womenshealth.feature.cycle.CycleViewModel
 import com.luna.womenshealth.feature.dailylog.DailyLogScreen
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
-import com.luna.womenshealth.feature.insights.CycleSymptomPatternCard
-import com.luna.womenshealth.feature.insights.DailyLogInsightsCard
-import com.luna.womenshealth.feature.insights.DailyLogTrendChart
+import com.luna.womenshealth.feature.insights.LunaInsightsScreen
 import com.luna.womenshealth.feature.pregnancy.PregnancyAppointmentViewModel
 import com.luna.womenshealth.feature.pregnancy.PregnancyAppointmentsScreen
 import com.luna.womenshealth.feature.pregnancy.PregnancyDashboardScreen
@@ -77,7 +74,6 @@ fun LunaNavHost(
             composable(LunaDestination.Home.route) {
                 CycleDashboardScreen(
                     viewModel = cycleViewModel,
-                    dailyLogViewModel = dailyLogViewModel,
                     userName = userName,
                     onOpenSettings = {
                         navController.navigateToSingleTop(
@@ -88,6 +84,11 @@ fun LunaNavHost(
                         navController.navigateToSingleTop(
                             PREGNANCY_ROUTE
                         )
+                    },
+                    onOpenJournal = {
+                        navController.navigateToSingleTop(
+                            LunaDestination.Journal.route
+                        )
                     }
                 )
             }
@@ -96,6 +97,8 @@ fun LunaNavHost(
                 LunaCalendarScreen(
                     cycleViewModel = cycleViewModel,
                     dailyLogViewModel = dailyLogViewModel,
+                    pregnancyViewModel = pregnancyViewModel,
+                    pregnancyAppointmentViewModel = pregnancyAppointmentViewModel,
                     language = language,
                     onOpenJournal = {
                         navController.navigateToSingleTop(
@@ -192,15 +195,112 @@ private fun PregnancyEntryScreen(
 private fun LunaCalendarScreen(
     cycleViewModel: CycleViewModel,
     dailyLogViewModel: DailyLogViewModel,
+    pregnancyViewModel: PregnancyViewModel,
+    pregnancyAppointmentViewModel: PregnancyAppointmentViewModel,
     language: String,
     onOpenJournal: () -> Unit
 ) {
     val cycleState by cycleViewModel.uiState.collectAsState()
     val dailyLogState by dailyLogViewModel.uiState.collectAsState()
+    val pregnancyState by pregnancyViewModel.uiState.collectAsState()
+    val appointmentState by pregnancyAppointmentViewModel.uiState.collectAsState()
 
     val loggedDates = dailyLogState.dailyLogs
         .map { it.date }
         .toSet()
+
+    val weekTitleTemplate = stringResource(
+        R.string.calendar_event_pregnancy_week_format
+    )
+    val secondTrimesterTitle = stringResource(
+        R.string.calendar_event_second_trimester
+    )
+    val thirdTrimesterTitle = stringResource(
+        R.string.calendar_event_third_trimester
+    )
+    val dueDateTitle = stringResource(
+        R.string.calendar_event_due_date
+    )
+
+    val calendarEvents = buildList {
+        appointmentState.appointments.forEach { appointment ->
+            add(
+                CalendarEvent(
+                    id = "appointment_${appointment.id}",
+                    date = appointment.date,
+                    type = CalendarEventType.PREGNANCY_APPOINTMENT,
+                    title = appointment.title,
+                    description = appointment.description
+                        .takeIf { it.isNotBlank() }
+                )
+            )
+        }
+
+        val profile = pregnancyState.profile?.takeIf { it.isActive }
+        if (profile != null) {
+            for (week in 1..40) {
+                val weekDate = profile.lastMenstrualPeriod
+                    .plusDays((week - 1L) * 7L)
+
+                if (weekDate.isAfter(profile.dueDate)) break
+
+                val weekLabel = if (
+                    language == com.luna.womenshealth.core.localization.AppLanguage.PERSIAN
+                ) {
+                    week.toString().map { digit ->
+                        "۰۱۲۳۴۵۶۷۸۹"[digit.digitToInt()]
+                    }.joinToString("")
+                } else {
+                    week.toString()
+                }
+
+                add(
+                    CalendarEvent(
+                        id = "pregnancy_week_$week",
+                        date = weekDate,
+                        type = CalendarEventType.PREGNANCY_WEEK,
+                        title = weekTitleTemplate.replace("%1\$s", weekLabel)
+                    )
+                )
+            }
+
+            val secondTrimesterDate =
+                profile.lastMenstrualPeriod.plusWeeks(12)
+            if (!secondTrimesterDate.isAfter(profile.dueDate)) {
+                add(
+                    CalendarEvent(
+                        id = "pregnancy_second_trimester",
+                        date = secondTrimesterDate,
+                        type = CalendarEventType.PREGNANCY_MILESTONE,
+                        title = secondTrimesterTitle
+                    )
+                )
+            }
+
+            val thirdTrimesterDate =
+                profile.lastMenstrualPeriod.plusWeeks(26)
+            if (!thirdTrimesterDate.isAfter(profile.dueDate)) {
+                add(
+                    CalendarEvent(
+                        id = "pregnancy_third_trimester",
+                        date = thirdTrimesterDate,
+                        type = CalendarEventType.PREGNANCY_MILESTONE,
+                        title = thirdTrimesterTitle
+                    )
+                )
+            }
+
+            add(
+                CalendarEvent(
+                    id = "pregnancy_due_date",
+                    date = profile.dueDate,
+                    type = CalendarEventType.PREGNANCY_MILESTONE,
+                    title = dueDateTitle,
+                    isEstimated = true
+                )
+            )
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -213,6 +313,7 @@ private fun LunaCalendarScreen(
             language = language,
             dailyLogDates = loggedDates,
             selectedDailyLog = dailyLogState.dailyLog,
+            events = calendarEvents,
             onDateSelected = { date ->
                 dailyLogViewModel.selectDate(date)
             },
@@ -220,73 +321,6 @@ private fun LunaCalendarScreen(
                 dailyLogViewModel.selectDate(date)
                 onOpenJournal()
             }
-        )
-
-        Spacer(modifier = Modifier.height(24.dp))
-    }
-}
-
-@Composable
-private fun LunaInsightsScreen(
-    cycleViewModel: CycleViewModel,
-    dailyLogViewModel: DailyLogViewModel,
-    language: String
-) {
-    val cycleState by cycleViewModel.uiState.collectAsState()
-    val dailyLogState by dailyLogViewModel.uiState.collectAsState()
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = 18.dp, vertical = 20.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.nav_insights),
-            style = MaterialTheme.typography.headlineMedium,
-            color = MaterialTheme.colorScheme.onBackground
-        )
-
-        Spacer(modifier = Modifier.height(6.dp))
-
-        Text(
-            text = stringResource(R.string.insights_screen_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        CyclePredictionCard(
-            cycles = cycleState.cycles,
-            language = language
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        CycleStatisticsCard(
-            cycles = cycleState.cycles,
-            language = language
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        DailyLogInsightsCard(
-            dailyLogs = dailyLogState.dailyLogs
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        DailyLogTrendChart(
-            dailyLogs = dailyLogState.dailyLogs,
-            language = language
-        )
-
-        Spacer(modifier = Modifier.height(20.dp))
-
-        CycleSymptomPatternCard(
-            cycles = cycleState.cycles,
-            dailyLogs = dailyLogState.dailyLogs
         )
 
         Spacer(modifier = Modifier.height(24.dp))

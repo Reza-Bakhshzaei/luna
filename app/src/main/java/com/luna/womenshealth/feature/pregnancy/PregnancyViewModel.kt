@@ -3,14 +3,16 @@ package com.luna.womenshealth.feature.pregnancy
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.luna.womenshealth.data.repository.PregnancyRepository
+import com.luna.womenshealth.domain.repository.PregnancyRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 import javax.inject.Inject
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
 
 @HiltViewModel
@@ -27,12 +29,20 @@ class PregnancyViewModel @Inject constructor(
 
     private fun observePregnancy() {
         viewModelScope.launch {
-            repository.observeProfile().collect { profile ->
-                _uiState.value = createUiState(
-                    profile = profile,
-                    isLoading = false
-                )
-            }
+            repository.observeProfile()
+                .catch { exception ->
+                    if (exception is CancellationException) throw exception
+                    _uiState.value = PregnancyUiState(
+                        isLoading = false,
+                        error = PregnancyError.UNKNOWN.name
+                    )
+                }
+                .collect { profile ->
+                    _uiState.value = createUiState(
+                        profile = profile,
+                        isLoading = false
+                    )
+                }
         }
     }
 
@@ -55,6 +65,8 @@ class PregnancyViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     isSaving = false
                 )
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isSaving = false,
@@ -68,6 +80,8 @@ class PregnancyViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.setActive(isActive)
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.value = _uiState.value.copy(
                     error = PregnancyError.UNKNOWN.name
@@ -80,6 +94,8 @@ class PregnancyViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.deletePregnancy()
+            } catch (exception: CancellationException) {
+                throw exception
             } catch (_: Exception) {
                 _uiState.value = _uiState.value.copy(
                     error = PregnancyError.UNKNOWN.name

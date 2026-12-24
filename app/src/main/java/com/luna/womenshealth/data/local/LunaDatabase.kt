@@ -14,7 +14,7 @@ import com.luna.womenshealth.data.local.dao.PregnancyDao
 import com.luna.womenshealth.data.local.entity.CycleRecord
 import com.luna.womenshealth.data.local.entity.DailyLog
 import com.luna.womenshealth.data.local.entity.PregnancyProfile
-import com.luna.womenshealth.feature.pregnancy.PregnancyAppointment
+import com.luna.womenshealth.data.local.entity.PregnancyAppointment
 
 @Database(
     entities = [

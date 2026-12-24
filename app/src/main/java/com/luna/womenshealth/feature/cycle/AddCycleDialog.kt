@@ -447,9 +447,6 @@ private fun cycleErrorText(error: CycleError): String {
         CycleError.DUPLICATE_START_DATE ->
             stringResource(R.string.error_duplicate_start_date)
 
-        CycleError.RECORD_NOT_FOUND ->
-            stringResource(R.string.error_record_not_found)
-
         CycleError.UNKNOWN ->
             stringResource(R.string.error_unknown)
 

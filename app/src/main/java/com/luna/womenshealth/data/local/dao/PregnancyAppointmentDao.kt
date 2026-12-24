@@ -7,9 +7,8 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
-import com.luna.womenshealth.feature.pregnancy.PregnancyAppointment
 import kotlinx.coroutines.flow.Flow
-import java.time.LocalDate
+import com.luna.womenshealth.data.local.entity.PregnancyAppointment
 
 @Dao
 interface PregnancyAppointmentDao {
@@ -28,18 +27,6 @@ interface PregnancyAppointmentDao {
     suspend fun delete(
         appointment: PregnancyAppointment
     )
-
-    @Query(
-        "SELECT * FROM pregnancy_appointments WHERE date >= :today ORDER BY date ASC"
-    )
-    fun observeUpcoming(
-        today: LocalDate
-    ): Flow<List<PregnancyAppointment>>
-
-    @Query(
-        "DELETE FROM pregnancy_appointments WHERE id = :id"
-    )
-    suspend fun deleteById(id: Long)
 
     @Update
     suspend fun update(appointment: PregnancyAppointment)

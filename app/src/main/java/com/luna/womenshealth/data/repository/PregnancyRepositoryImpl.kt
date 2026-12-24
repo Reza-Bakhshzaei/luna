@@ -3,25 +3,20 @@ package com.luna.womenshealth.data.repository
 
 import com.luna.womenshealth.data.local.dao.PregnancyDao
 import com.luna.womenshealth.data.local.entity.PregnancyProfile
+import com.luna.womenshealth.domain.repository.PregnancyRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
-import javax.inject.Singleton
 import java.time.LocalDate
 
-@Singleton
-class PregnancyRepository @Inject constructor(
+class PregnancyRepositoryImpl @Inject constructor(
     private val pregnancyDao: PregnancyDao
-) {
+) : PregnancyRepository {
 
-    fun observeProfile(): Flow<PregnancyProfile?> {
+    override fun observeProfile(): Flow<PregnancyProfile?> {
         return pregnancyDao.observeProfile()
     }
 
-    suspend fun getProfile(): PregnancyProfile? {
-        return pregnancyDao.getProfile()
-    }
-
-    suspend fun savePregnancy(
+    override suspend fun savePregnancy(
         lastMenstrualPeriod: LocalDate
     ) {
         val dueDate = lastMenstrualPeriod.plusDays(280)
@@ -35,11 +30,11 @@ class PregnancyRepository @Inject constructor(
         )
     }
 
-    suspend fun setActive(isActive: Boolean) {
+    override suspend fun setActive(isActive: Boolean) {
         pregnancyDao.updateActiveStatus(isActive)
     }
 
-    suspend fun deletePregnancy() {
+    override suspend fun deletePregnancy() {
         pregnancyDao.deleteProfile()
     }
 }

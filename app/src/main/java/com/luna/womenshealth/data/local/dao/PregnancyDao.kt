@@ -14,9 +14,6 @@ interface PregnancyDao {
     @Query("SELECT * FROM pregnancy_profiles WHERE id = 1 LIMIT 1")
     fun observeProfile(): Flow<PregnancyProfile?>
 
-    @Query("SELECT * FROM pregnancy_profiles WHERE id = 1 LIMIT 1")
-    suspend fun getProfile(): PregnancyProfile?
-
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun saveProfile(profile: PregnancyProfile)
 

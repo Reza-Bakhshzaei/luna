@@ -7,15 +7,10 @@ interface CycleRepository {
 
     fun observeAllCycles(): Flow<List<CycleRecord>>
 
-    suspend fun getCycleById(id: Long): CycleRecord?
-
-    suspend fun getLatestCycle(): CycleRecord?
-
     suspend fun insertCycle(cycle: CycleRecord): Long
 
     suspend fun updateCycle(cycle: CycleRecord)
 
     suspend fun deleteCycle(cycle: CycleRecord)
 
-    suspend fun getCycleCount(): Int
 }

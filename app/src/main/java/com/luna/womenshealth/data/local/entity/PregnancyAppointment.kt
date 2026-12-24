@@ -1,5 +1,5 @@
 
-package com.luna.womenshealth.feature.pregnancy
+package com.luna.womenshealth.data.local.entity
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

@@ -14,14 +14,6 @@ class CycleRepositoryImpl @Inject constructor(
         return cycleDao.observeAll()
     }
 
-    override suspend fun getCycleById(id: Long): CycleRecord? {
-        return cycleDao.getById(id)
-    }
-
-    override suspend fun getLatestCycle(): CycleRecord? {
-        return cycleDao.getLatest()
-    }
-
     override suspend fun insertCycle(cycle: CycleRecord): Long {
         return cycleDao.insert(cycle)
     }
@@ -34,7 +26,4 @@ class CycleRepositoryImpl @Inject constructor(
         cycleDao.delete(cycle)
     }
 
-    override suspend fun getCycleCount(): Int {
-        return cycleDao.getCount()
-    }
 }
