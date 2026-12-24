@@ -310,7 +310,7 @@ fun PregnancySetupScreen(
                         showDatePicker = false
                     }
                 ) {
-                    Text(stringResource(R.string.pregnancy_action_cancel))
+                    Text(stringResource(R.string.pregnancy_action_confirm))
                 }
             },
             dismissButton = {
@@ -319,7 +319,7 @@ fun PregnancySetupScreen(
                         showDatePicker = false
                     }
                 ) {
-                    Text(stringResource(R.string.pregnancy_action_confirm))
+                    Text(stringResource(R.string.pregnancy_action_cancel))
                 }
             }
         ) {

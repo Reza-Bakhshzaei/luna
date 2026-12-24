@@ -17,6 +17,8 @@ import com.luna.womenshealth.core.preferences.LunaPreferences
 import com.luna.womenshealth.core.preferences.LunaThemeMode
 import com.luna.womenshealth.feature.cycle.CycleViewModel
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
+import com.luna.womenshealth.feature.pregnancy.PregnancyAppointmentViewModel
+import com.luna.womenshealth.feature.pregnancy.PregnancyViewModel
 import com.luna.womenshealth.ui.theme.LunaTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -25,6 +27,9 @@ class MainActivity : ComponentActivity() {
 
     private lateinit var cycleViewModel: CycleViewModel
     private lateinit var dailyLogViewModel: DailyLogViewModel
+    private lateinit var pregnancyViewModel: PregnancyViewModel
+
+    private lateinit var pregnancyAppointmentViewModel: PregnancyAppointmentViewModel
 
     override fun attachBaseContext(newBase: Context) {
         super.attachBaseContext(AppLanguage.wrap(newBase))
@@ -38,6 +43,12 @@ class MainActivity : ComponentActivity() {
 
         dailyLogViewModel =
             ViewModelProvider(this)[DailyLogViewModel::class.java]
+
+        pregnancyViewModel =
+            ViewModelProvider(this)[PregnancyViewModel::class.java]
+
+        pregnancyAppointmentViewModel =
+            ViewModelProvider(this)[PregnancyAppointmentViewModel::class.java]
 
         enableEdgeToEdge()
 
@@ -66,9 +77,11 @@ class MainActivity : ComponentActivity() {
                 LunaNavHost(
                     cycleViewModel = cycleViewModel,
                     dailyLogViewModel = dailyLogViewModel,
+                    pregnancyViewModel = pregnancyViewModel,
                     language = AppLanguage.getLanguage(this),
                     userName = userName,
                     themeMode = themeMode,
+                    pregnancyAppointmentViewModel = pregnancyAppointmentViewModel,
                     onUserNameChange = { newName ->
                         preferences.saveUserName(newName)
                         userName = newName

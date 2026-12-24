@@ -33,18 +33,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.luna.womenshealth.R
 import com.luna.womenshealth.core.localization.LunaDateFormatter
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.FilledTonalButton
 
 @Composable
 fun PregnancyDashboardScreen(
     viewModel: PregnancyViewModel,
     language: String,
-    onSetupClick: () -> Unit = {}
+    onSetupClick: () -> Unit = {},
+    onAppointmentsClick: () -> Unit = {}
 ) {
     val state by viewModel.uiState.collectAsState()
     val profile = state.profile
 
     Column(
-        modifier = Modifier.padding(20.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         Text(
@@ -187,6 +195,26 @@ fun PregnancyDashboardScreen(
                 )
             }
         }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        FilledTonalButton(
+            onClick = onAppointmentsClick,
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp)
+        ) {
+            Text(stringResource(R.string.pregnancy_appointments_title))
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        PregnancyWeekInfoCard(
+            week = ((state.gestationalWeeks ?: 0L) + 1L)
+                .coerceIn(1L, 40L)
+                .toInt()
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         Card(
             modifier = Modifier.fillMaxWidth(),

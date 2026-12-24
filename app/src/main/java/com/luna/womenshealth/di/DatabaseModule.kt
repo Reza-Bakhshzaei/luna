@@ -8,6 +8,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.luna.womenshealth.data.local.LunaDatabase
 import com.luna.womenshealth.data.local.dao.CycleDao
 import com.luna.womenshealth.data.local.dao.DailyLogDao
+import com.luna.womenshealth.data.local.dao.PregnancyAppointmentDao
 import com.luna.womenshealth.data.local.dao.PregnancyDao
 import dagger.Module
 import dagger.Provides
@@ -53,7 +54,8 @@ object DatabaseModule {
         )
             .addMigrations(
                 MIGRATION_1_2,
-                LunaDatabase.MIGRATION_2_3
+                LunaDatabase.MIGRATION_2_3,
+                LunaDatabase.MIGRATION_3_4
             )
             .build()
     }
@@ -77,5 +79,12 @@ object DatabaseModule {
         database: LunaDatabase
     ): PregnancyDao {
         return database.pregnancyDao()
+    }
+
+    @Provides
+    fun providePregnancyAppointmentDao(
+        database: LunaDatabase
+    ): PregnancyAppointmentDao {
+        return database.pregnancyAppointmentDao()
     }
 }

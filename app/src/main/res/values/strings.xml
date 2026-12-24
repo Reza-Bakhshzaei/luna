@@ -311,4 +311,64 @@
     <string name="pregnancy_empty_description" translatable="false">Set up your pregnancy information to see your progress.</string>
     <string name="pregnancy_setup_button" translatable="false">Set up Pregnancy Mode</string>
 
+    <string name="pregnancy_entry_card_title" translatable="false">Pregnancy Mode</string>
+    <string name="pregnancy_entry_card_subtitle" translatable="false">Track your pregnancy journey and estimated due date</string>
+
+
+    <string name="pregnancy_week_info_title" translatable="false">Your pregnancy this week</string>
+    <string name="pregnancy_week_info_subtitle" translatable="false">An overview of week %1$d</string>
+    <string name="pregnancy_month_label" translatable="false">Pregnancy month</string>
+    <string name="pregnancy_month_format" translatable="false">Month %1$d</string>
+    <string name="pregnancy_trimester_label" translatable="false">Trimester</string>
+    <string name="pregnancy_trimester_first" translatable="false">First</string>
+    <string name="pregnancy_trimester_second" translatable="false">Second</string>
+    <string name="pregnancy_trimester_third" translatable="false">Third</string>
+
+    <string name="pregnancy_week_development_title" translatable="false">Baby\'s development</string>
+    <string name="pregnancy_week_maternal_title" translatable="false">Changes in your body</string>
+    <string name="pregnancy_week_care_title" translatable="false">Care tip</string>
+
+    <string name="pregnancy_week_development_early" translatable="false">Early pregnancy development is beginning. The pregnancy is still in its earliest stages.</string>
+    <string name="pregnancy_week_development_early_organs" translatable="false">Early structures are forming, and the foundations of major organs are developing.</string>
+    <string name="pregnancy_week_development_first_trimester" translatable="false">The baby\'s body continues developing, and its features become more defined.</string>
+    <string name="pregnancy_week_development_growth" translatable="false">The baby continues growing, and body structures become more developed.</string>
+    <string name="pregnancy_week_development_movement" translatable="false">The baby\'s movements are developing and may become noticeable during this period.</string>
+    <string name="pregnancy_week_development_senses" translatable="false">The baby\'s senses and nervous system continue to develop.</string>
+    <string name="pregnancy_week_development_brain" translatable="false">Brain development continues, alongside ongoing lung development.</string>
+    <string name="pregnancy_week_development_weight" translatable="false">The baby continues gaining weight and developing in preparation for birth.</string>
+    <string name="pregnancy_week_development_final" translatable="false">The baby continues preparing for birth. Development and timing vary from one pregnancy to another.</string>
+
+    <string name="pregnancy_week_maternal_first" translatable="false">Fatigue, nausea, breast tenderness and changes in appetite may occur.</string>
+    <string name="pregnancy_week_maternal_second" translatable="false">Some people experience improved energy, while the abdomen gradually becomes more noticeable.</string>
+    <string name="pregnancy_week_maternal_third" translatable="false">The growing baby may cause more pressure, fatigue and changes in sleep.</string>
+
+    <string name="pregnancy_week_care_first" translatable="false">Arrange prenatal care and discuss supplements and medications with your healthcare professional.</string>
+    <string name="pregnancy_week_care_second" translatable="false">Continue prenatal appointments and follow the screening recommendations provided by your healthcare professional.</string>
+    <string name="pregnancy_week_care_third" translatable="false">Keep attending prenatal appointments and discuss birth planning with your healthcare professional.</string>
+
+
+    <string name="pregnancy_appointments_title" translatable="false">Appointments</string>
+    <string name="pregnancy_appointments_subtitle" translatable="false">Keep track of your pregnancy checkups and important dates.</string>
+    <string name="pregnancy_appointments_upcoming_count" translatable="false">Upcoming appointments</string>
+    <string name="pregnancy_appointments_upcoming" translatable="false">Upcoming</string>
+    <string name="pregnancy_appointments_loading" translatable="false">Loading appointments...</string>
+    <string name="pregnancy_appointments_empty_upcoming" translatable="false">You don\'t have any upcoming appointments yet.</string>
+    <string name="pregnancy_appointments_empty_past" translatable="false">No past appointments.</string>
+    <string name="pregnancy_appointments_show_past" translatable="false">Show past appointments</string>
+    <string name="pregnancy_appointments_hide_past" translatable="false">Hide past appointments</string>
+    <string name="pregnancy_appointment_add" translatable="false">Add appointment</string>
+    <string name="pregnancy_appointment_add_title" translatable="false">New appointment</string>
+    <string name="pregnancy_appointment_title_label" translatable="false">Appointment title</string>
+    <string name="pregnancy_appointment_description_label" translatable="false">Notes (optional)</string>
+    <string name="pregnancy_appointment_selected_date" translatable="false">Date: %1$s</string>
+    <string name="pregnancy_appointment_choose_date" translatable="false">Choose date</string>
+    <string name="pregnancy_appointment_delete" translatable="false">Delete</string>
+    <string name="pregnancy_appointment_delete_title" translatable="false">Delete appointment?</string>
+    <string name="pregnancy_appointment_delete_message" translatable="false">This appointment will be permanently deleted.</string>
+    <string name="pregnancy_appointment_error_title" translatable="false">Please enter an appointment title.</string>
+    <string name="pregnancy_appointment_error_date" translatable="false">Please select today or a future date.</string>
+    <string name="pregnancy_appointment_error_save" translatable="false">Could not save the appointment. Please try again.</string>
+    <string name="pregnancy_appointment_error_delete" translatable="false">Could not delete the appointment. Please try again.</string>
+    <string name="pregnancy_action_save" translatable="false">Save</string>
+
 </resources>

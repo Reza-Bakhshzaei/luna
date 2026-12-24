@@ -1,6 +1,7 @@
 
 package com.luna.womenshealth.core.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,12 +9,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -23,7 +26,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.luna.womenshealth.R
 import com.luna.womenshealth.core.preferences.LunaThemeMode
-import com.luna.womenshealth.data.local.entity.DailyLog
 import com.luna.womenshealth.feature.cycle.CycleCalendarCard
 import com.luna.womenshealth.feature.cycle.CycleDashboardScreen
 import com.luna.womenshealth.feature.cycle.CyclePredictionCard
@@ -31,12 +33,25 @@ import com.luna.womenshealth.feature.cycle.CycleStatisticsCard
 import com.luna.womenshealth.feature.cycle.CycleViewModel
 import com.luna.womenshealth.feature.dailylog.DailyLogScreen
 import com.luna.womenshealth.feature.dailylog.DailyLogViewModel
+import com.luna.womenshealth.feature.insights.CycleSymptomPatternCard
+import com.luna.womenshealth.feature.insights.DailyLogInsightsCard
+import com.luna.womenshealth.feature.insights.DailyLogTrendChart
+import com.luna.womenshealth.feature.pregnancy.PregnancyAppointmentViewModel
+import com.luna.womenshealth.feature.pregnancy.PregnancyAppointmentsScreen
+import com.luna.womenshealth.feature.pregnancy.PregnancyDashboardScreen
+import com.luna.womenshealth.feature.pregnancy.PregnancySetupScreen
+import com.luna.womenshealth.feature.pregnancy.PregnancyViewModel
 import com.luna.womenshealth.feature.settings.LunaSettingsScreen
+
+private const val PREGNANCY_ROUTE = "pregnancy"
+private const val PREGNANCY_APPOINTMENTS_ROUTE = "pregnancy_appointments"
 
 @Composable
 fun LunaNavHost(
     cycleViewModel: CycleViewModel,
     dailyLogViewModel: DailyLogViewModel,
+    pregnancyViewModel: PregnancyViewModel,
+    pregnancyAppointmentViewModel: PregnancyAppointmentViewModel,
     language: String,
     userName: String,
     themeMode: LunaThemeMode,
@@ -67,6 +82,11 @@ fun LunaNavHost(
                     onOpenSettings = {
                         navController.navigateToSingleTop(
                             LunaDestination.Settings.route
+                        )
+                    },
+                    onOpenPregnancy = {
+                        navController.navigateToSingleTop(
+                            PREGNANCY_ROUTE
                         )
                     }
                 )
@@ -108,6 +128,62 @@ fun LunaNavHost(
                     onThemeModeChange = onThemeModeChange
                 )
             }
+
+            composable(PREGNANCY_ROUTE) {
+                PregnancyEntryScreen(
+                    viewModel = pregnancyViewModel,
+                    language = language,
+                    onAppointmentsClick = {
+                        navController.navigateToSingleTop(
+                            PREGNANCY_APPOINTMENTS_ROUTE
+                        )
+                    }
+                )
+            }
+
+            composable(PREGNANCY_APPOINTMENTS_ROUTE) {
+                PregnancyAppointmentsScreen(
+                    viewModel = pregnancyAppointmentViewModel,
+                    language = language
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PregnancyEntryScreen(
+    viewModel: PregnancyViewModel,
+    language: String,
+    onAppointmentsClick: () -> Unit
+) {
+    val state by viewModel.uiState.collectAsState()
+
+    when {
+        state.isLoading -> {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+        }
+
+        state.profile == null -> {
+            PregnancySetupScreen(
+                viewModel = viewModel,
+                language = language
+            )
+        }
+
+        else -> {
+            PregnancyDashboardScreen(
+                viewModel = viewModel,
+                language = language,
+                onAppointmentsClick = onAppointmentsClick
+            )
         }
     }
 }
@@ -141,7 +217,6 @@ private fun LunaCalendarScreen(
                 dailyLogViewModel.selectDate(date)
             },
             onOpenDailyLog = { date ->
-                // Select the requested date before opening Journal.
                 dailyLogViewModel.selectDate(date)
                 onOpenJournal()
             }
@@ -150,7 +225,6 @@ private fun LunaCalendarScreen(
         Spacer(modifier = Modifier.height(24.dp))
     }
 }
-
 
 @Composable
 private fun LunaInsightsScreen(
@@ -197,29 +271,27 @@ private fun LunaInsightsScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        com.luna.womenshealth.feature.insights.DailyLogInsightsCard(
+        DailyLogInsightsCard(
             dailyLogs = dailyLogState.dailyLogs
         )
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        com.luna.womenshealth.feature.insights.DailyLogTrendChart(
+        DailyLogTrendChart(
             dailyLogs = dailyLogState.dailyLogs,
             language = language
         )
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        com.luna.womenshealth.feature.insights.CycleSymptomPatternCard(
+        CycleSymptomPatternCard(
             cycles = cycleState.cycles,
             dailyLogs = dailyLogState.dailyLogs
         )
-        
-        Spacer(modifier = Modifier.height(24.dp))
 
+        Spacer(modifier = Modifier.height(24.dp))
     }
 }
-
 
 private fun NavHostController.navigateToSingleTop(route: String) {
     navigate(route) {

@@ -314,4 +314,64 @@
     <string name="pregnancy_empty_description">اطلاعات بارداری را ثبت کنید تا وضعیت و پیشرفت آن نمایش داده شود.</string>
     <string name="pregnancy_setup_button">تنظیم حالت بارداری</string>
 
+    <string name="pregnancy_entry_card_title">حالت بارداری</string>
+    <string name="pregnancy_entry_card_subtitle">روند بارداری و تاریخ تقریبی زایمان را دنبال کنید</string>
+
+
+    <string name="pregnancy_week_info_title">بارداری شما در این هفته</string>
+    <string name="pregnancy_week_info_subtitle">مروری بر هفته %1$d بارداری</string>
+    <string name="pregnancy_month_label">ماه بارداری</string>
+    <string name="pregnancy_month_format">ماه %1$d</string>
+    <string name="pregnancy_trimester_label">سه‌ماهه</string>
+    <string name="pregnancy_trimester_first">اول</string>
+    <string name="pregnancy_trimester_second">دوم</string>
+    <string name="pregnancy_trimester_third">سوم</string>
+
+    <string name="pregnancy_week_development_title">رشد جنین</string>
+    <string name="pregnancy_week_maternal_title">تغییرات بدن مادر</string>
+    <string name="pregnancy_week_care_title">نکته مراقبتی</string>
+
+    <string name="pregnancy_week_development_early">روند اولیه بارداری آغاز شده و بارداری هنوز در مراحل ابتدایی خود قرار دارد.</string>
+    <string name="pregnancy_week_development_early_organs">ساختارهای اولیه در حال شکل‌گیری هستند و پایه‌های اندام‌های اصلی در حال توسعه‌اند.</string>
+    <string name="pregnancy_week_development_first_trimester">رشد بدن جنین ادامه پیدا می‌کند و ویژگی‌های ظاهری آن مشخص‌تر می‌شوند.</string>
+    <string name="pregnancy_week_development_growth">جنین به رشد خود ادامه می‌دهد و ساختارهای بدن او تکامل بیشتری پیدا می‌کنند.</string>
+    <string name="pregnancy_week_development_movement">حرکات جنین در حال شکل‌گیری هستند و ممکن است در این دوره قابل احساس شوند.</string>
+    <string name="pregnancy_week_development_senses">حواس و سیستم عصبی جنین همچنان در حال رشد و تکامل هستند.</string>
+    <string name="pregnancy_week_development_brain">رشد مغز همراه با ادامه تکامل ریه‌ها ادامه پیدا می‌کند.</string>
+    <string name="pregnancy_week_development_weight">جنین به افزایش وزن و تکامل خود برای آمادگی تولد ادامه می‌دهد.</string>
+    <string name="pregnancy_week_development_final">جنین در حال آماده شدن برای تولد است. روند رشد و زمان‌بندی در هر بارداری می‌تواند متفاوت باشد.</string>
+
+    <string name="pregnancy_week_maternal_first">خستگی، تهوع، حساسیت سینه‌ها و تغییر اشتها ممکن است اتفاق بیفتد.</string>
+    <string name="pregnancy_week_maternal_second">ممکن است انرژی بدن بهتر شود و شکم به‌تدریج برجسته‌تر شود.</string>
+    <string name="pregnancy_week_maternal_third">بزرگ‌تر شدن جنین ممکن است باعث افزایش فشار، خستگی و تغییرات خواب شود.</string>
+
+    <string name="pregnancy_week_care_first">مراقبت‌های دوران بارداری را شروع کنید و درباره مکمل‌ها و داروها با پزشک یا ماما مشورت کنید.</string>
+    <string name="pregnancy_week_care_second">مراجعات دوران بارداری را ادامه دهید و توصیه‌های غربالگری ارائه‌شده توسط پزشک را دنبال کنید.</string>
+    <string name="pregnancy_week_care_third">مراجعات دوران بارداری را ادامه دهید و درباره برنامه‌ریزی زایمان با پزشک یا ماما صحبت کنید.</string>
+
+
+    <string name="pregnancy_appointments_title">قرارهای بارداری</string>
+    <string name="pregnancy_appointments_subtitle">معاینات و تاریخ‌های مهم دوران بارداری را مدیریت کنید.</string>
+    <string name="pregnancy_appointments_upcoming_count">تعداد قرارهای پیش رو</string>
+    <string name="pregnancy_appointments_upcoming">قرارهای آینده</string>
+    <string name="pregnancy_appointments_loading">در حال بارگذاری قرارها...</string>
+    <string name="pregnancy_appointments_empty_upcoming">هنوز هیچ قرار آینده‌ای ثبت نکرده‌اید.</string>
+    <string name="pregnancy_appointments_empty_past">قرار گذشته‌ای وجود ندارد.</string>
+    <string name="pregnancy_appointments_show_past">نمایش قرارهای گذشته</string>
+    <string name="pregnancy_appointments_hide_past">مخفی کردن قرارهای گذشته</string>
+    <string name="pregnancy_appointment_add">افزودن قرار جدید</string>
+    <string name="pregnancy_appointment_add_title">قرار جدید</string>
+    <string name="pregnancy_appointment_title_label">عنوان قرار</string>
+    <string name="pregnancy_appointment_description_label">توضیحات (اختیاری)</string>
+    <string name="pregnancy_appointment_selected_date">تاریخ: %1$s</string>
+    <string name="pregnancy_appointment_choose_date">انتخاب تاریخ</string>
+    <string name="pregnancy_appointment_delete">حذف</string>
+    <string name="pregnancy_appointment_delete_title">حذف قرار؟</string>
+    <string name="pregnancy_appointment_delete_message">این قرار برای همیشه حذف خواهد شد.</string>
+    <string name="pregnancy_appointment_error_title">لطفاً عنوان قرار را وارد کنید.</string>
+    <string name="pregnancy_appointment_error_date">لطفاً امروز یا یک تاریخ آینده را انتخاب کنید.</string>
+    <string name="pregnancy_appointment_error_save">ذخیره قرار انجام نشد. دوباره تلاش کنید.</string>
+    <string name="pregnancy_appointment_error_delete">حذف قرار انجام نشد. دوباره تلاش کنید.</string>
+    <string name="pregnancy_action_save">ذخیره</string>
+
 </resources>
