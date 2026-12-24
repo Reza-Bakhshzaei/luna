@@ -6,6 +6,7 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import androidx.room.Update
 import com.luna.womenshealth.feature.pregnancy.PregnancyAppointment
 import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
@@ -39,4 +40,7 @@ interface PregnancyAppointmentDao {
         "DELETE FROM pregnancy_appointments WHERE id = :id"
     )
     suspend fun deleteById(id: Long)
+
+    @Update
+    suspend fun update(appointment: PregnancyAppointment)
 }

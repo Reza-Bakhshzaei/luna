@@ -9,6 +9,7 @@ data class PregnancyAppointmentUiState(
     val pastAppointments: List<PregnancyAppointment> = emptyList(),
     val isLoading: Boolean = true,
     val isSaving: Boolean = false,
+    val saveSuccess: Boolean = false,
     val error: PregnancyAppointmentError? = null
 )
 

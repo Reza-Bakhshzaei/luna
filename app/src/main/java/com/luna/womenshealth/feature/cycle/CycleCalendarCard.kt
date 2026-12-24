@@ -1,4 +1,3 @@
-
 package com.luna.womenshealth.feature.cycle
 
 import androidx.compose.foundation.background
@@ -60,6 +59,7 @@ fun CycleCalendarCard(
     language: String,
     dailyLogDates: Set<LocalDate> = emptySet(),
     selectedDailyLog: DailyLog? = null,
+    events: List<CalendarEvent> = emptyList(),
     onDateSelected: (LocalDate) -> Unit,
     onOpenDailyLog: (LocalDate) -> Unit
 ) {
@@ -145,6 +145,19 @@ fun CycleCalendarCard(
         cycles = cycles,
         prediction = prediction
     )
+
+    val excludedEventTypes = setOf(
+        CalendarEventType.PERIOD,
+        CalendarEventType.PREDICTED_PERIOD,
+        CalendarEventType.FERTILE_WINDOW,
+        CalendarEventType.OVULATION,
+        CalendarEventType.DAILY_LOG
+    )
+
+    val selectedEvents = events.filter { event ->
+        event.containsDate(selectedDate) &&
+                event.type !in excludedEventTypes
+    }
 
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -263,6 +276,12 @@ fun CycleCalendarCard(
                                 date.dayOfMonth.toString()
                             }
 
+                            val eventTypes = events
+                                .filter { it.type !in excludedEventTypes }
+                                .filter { it.containsDate(date) }
+                                .map { it.type }
+                                .distinct()
+
                             CalendarDayCell(
                                 modifier = Modifier
                                     .weight(1f)
@@ -273,6 +292,7 @@ fun CycleCalendarCard(
                                 isToday = date == today,
                                 isEnabled = true,
                                 hasDailyLog = date in dailyLogDates,
+                                eventTypes = eventTypes,
                                 onClick = {
                                     selectedDate = date
                                     onDateSelected(date)
@@ -333,6 +353,81 @@ fun CycleCalendarCard(
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                }
+            }
+
+            if (selectedEvents.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(
+                            MaterialTheme.colorScheme.surfaceVariant.copy(
+                                alpha = 0.45f
+                            )
+                        )
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.calendar_events_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+
+                    selectedEvents.forEach { event ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalAlignment = Alignment.Top
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .padding(top = 5.dp)
+                                    .size(9.dp)
+                                    .clip(CircleShape)
+                                    .background(calendarEventColor(event.type))
+                            )
+
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(3.dp)
+                            ) {
+                                Text(
+                                    text = event.title
+                                        ?: stringResource(
+                                            event.type.calendarTitleResource()
+                                        ),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+
+                                event.description
+                                    ?.takeIf { it.isNotBlank() }
+                                    ?.let { description ->
+                                        Text(
+                                            text = description,
+                                            style = MaterialTheme.typography.bodySmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                                        )
+                                    }
+
+                                if (event.isEstimated) {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.calendar_event_estimated
+                                        ),
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.secondary
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
@@ -572,6 +667,29 @@ private fun MonthNavigationButton(
 }
 
 @Composable
+private fun calendarEventColor(type: CalendarEventType): Color {
+    return when (type) {
+        CalendarEventType.PREGNANCY_APPOINTMENT ->
+            MaterialTheme.colorScheme.primary
+
+        CalendarEventType.PREGNANCY_WEEK ->
+            MaterialTheme.colorScheme.secondary
+
+        CalendarEventType.PREGNANCY_MILESTONE ->
+            MaterialTheme.colorScheme.tertiary
+
+        CalendarEventType.REMINDER ->
+            MaterialTheme.colorScheme.error
+
+        CalendarEventType.DAILY_LOG ->
+            MaterialTheme.colorScheme.tertiary
+
+        else ->
+            MaterialTheme.colorScheme.outline
+    }
+}
+
+@Composable
 private fun CalendarDayCell(
     modifier: Modifier,
     day: String,
@@ -580,7 +698,8 @@ private fun CalendarDayCell(
     isToday: Boolean,
     isEnabled: Boolean,
     hasDailyLog: Boolean = false,
-    onClick: () -> Unit
+    onClick: () -> Unit,
+    eventTypes: List<CalendarEventType> = emptyList()
 ) {
     val backgroundColor = when (kind) {
         CalendarDayKind.PERIOD ->
@@ -595,7 +714,8 @@ private fun CalendarDayCell(
         CalendarDayKind.OVULATION ->
             MaterialTheme.colorScheme.tertiaryContainer
 
-        CalendarDayKind.NONE -> Color.Transparent
+        CalendarDayKind.NONE ->
+            Color.Transparent
     }
 
     val textColor = when (kind) {
@@ -655,6 +775,22 @@ private fun CalendarDayCell(
                     textColor.copy(alpha = 0.35f)
                 }
             )
+
+            if (eventTypes.isNotEmpty()) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    eventTypes.take(3).forEach { type ->
+                        Box(
+                            modifier = Modifier
+                                .size(4.dp)
+                                .clip(CircleShape)
+                                .background(calendarEventColor(type))
+                        )
+                    }
+                }
+            }
 
             if (isToday) {
                 Spacer(modifier = Modifier.height(2.dp))
@@ -840,4 +976,35 @@ private fun shiftMonth(
             day = 1
         )
     )
+}
+
+private fun CalendarEventType.calendarTitleResource(): Int {
+    return when (this) {
+        CalendarEventType.PREGNANCY_WEEK ->
+            R.string.calendar_event_pregnancy_week
+
+        CalendarEventType.PREGNANCY_MILESTONE ->
+            R.string.calendar_event_pregnancy_milestone
+
+        CalendarEventType.PREGNANCY_APPOINTMENT ->
+            R.string.calendar_event_appointment
+
+        CalendarEventType.REMINDER ->
+            R.string.calendar_event_reminder
+
+        CalendarEventType.DAILY_LOG ->
+            R.string.calendar_daily_log_title
+
+        CalendarEventType.PERIOD ->
+            R.string.calendar_legend_period
+
+        CalendarEventType.PREDICTED_PERIOD ->
+            R.string.calendar_legend_predicted
+
+        CalendarEventType.FERTILE_WINDOW ->
+            R.string.calendar_legend_fertile
+
+        CalendarEventType.OVULATION ->
+            R.string.calendar_legend_ovulation
+    }
 }

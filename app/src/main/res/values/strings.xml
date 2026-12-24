@@ -371,4 +371,18 @@
     <string name="pregnancy_appointment_error_delete" translatable="false">Could not delete the appointment. Please try again.</string>
     <string name="pregnancy_action_save" translatable="false">Save</string>
 
+    <string name="pregnancy_notification_channel" translatable="false">Pregnancy reminders</string>
+    <string name="pregnancy_notification_channel_description" translatable="false">Reminders for pregnancy appointments</string>
+    <string name="pregnancy_appointment_reminder_title" translatable="false">Upcoming appointment</string>
+    <string name="pregnancy_appointment_reminder_message" translatable="false">You have an appointment tomorrow: %1$s</string>
+
+    <string name="pregnancy_appointment_edit" translatable="false">Edit appointment</string>
+
+    <string name="calendar_events_title" translatable="false">Events on this day</string>
+    <string name="calendar_event_estimated" translatable="false">Estimated</string>
+    <string name="calendar_event_pregnancy_week" translatable="false">Pregnancy week</string>
+    <string name="calendar_event_pregnancy_milestone" translatable="false">Pregnancy milestone</string>
+    <string name="calendar_event_appointment" translatable="false">Medical appointment</string>
+    <string name="calendar_event_reminder" translatable="false">Health reminder</string>
+
 </resources>

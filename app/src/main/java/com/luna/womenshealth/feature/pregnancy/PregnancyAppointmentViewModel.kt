@@ -1,8 +1,8 @@
-
 package com.luna.womenshealth.feature.pregnancy
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.luna.womenshealth.core.notifications.PregnancyAppointmentReminderScheduler
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDate
 import javax.inject.Inject
@@ -15,7 +15,8 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class PregnancyAppointmentViewModel @Inject constructor(
-    private val repository: PregnancyAppointmentRepository
+    private val repository: PregnancyAppointmentRepository,
+    private val reminderScheduler: PregnancyAppointmentReminderScheduler
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -33,8 +34,8 @@ class PregnancyAppointmentViewModel @Inject constructor(
         viewModelScope.launch {
             repository.observeAll()
                 .catch {
-                    _uiState.update {
-                        it.copy(
+                    _uiState.update { state ->
+                        state.copy(
                             isLoading = false,
                             error = PregnancyAppointmentError.SAVE_FAILED
                         )
@@ -43,8 +44,8 @@ class PregnancyAppointmentViewModel @Inject constructor(
                 .collect { appointments ->
                     val today = LocalDate.now()
 
-                    _uiState.update {
-                        it.copy(
+                    _uiState.update { state ->
+                        state.copy(
                             appointments = appointments,
                             upcomingAppointments = appointments.filter {
                                 !it.date.isBefore(today)
@@ -88,22 +89,107 @@ class PregnancyAppointmentViewModel @Inject constructor(
             _uiState.update {
                 it.copy(
                     isSaving = true,
+                    saveSuccess = false,
                     error = null
                 )
             }
 
             try {
-                repository.add(
-                    PregnancyAppointment(
+                val appointment = PregnancyAppointment(
+                    title = cleanTitle,
+                    description = description.trim(),
+                    date = date
+                )
+
+                val appointmentId = repository.add(appointment)
+
+                reminderScheduler.cancel(appointment.id)
+
+                if (!date.isBefore(LocalDate.now())) {
+                    reminderScheduler.schedule(
+                        appointmentId = appointment.id,
                         title = cleanTitle,
-                        description = description.trim(),
                         date = date
                     )
+                }
+
+                _uiState.update {
+                    it.copy(
+                        isSaving = false,
+                        saveSuccess = true,
+                        error = null
+                    )
+                }
+            } catch (_: Exception) {
+                _uiState.update {
+                    it.copy(
+                        isSaving = false,
+                        error = PregnancyAppointmentError.SAVE_FAILED
+                    )
+                }
+            }
+        }
+    }
+
+    fun consumeSaveSuccess() {
+        _uiState.update {
+            it.copy(saveSuccess = false)
+        }
+    }
+
+    fun updateAppointment(
+        appointment: PregnancyAppointment,
+        title: String,
+        description: String,
+        date: LocalDate
+    ) {
+        val cleanTitle = title.trim()
+
+        if (cleanTitle.isBlank()) {
+            _uiState.update {
+                it.copy(
+                    error = PregnancyAppointmentError.EMPTY_TITLE
+                )
+            }
+            return
+        }
+
+        _uiState.update {
+            it.copy(
+                error = PregnancyAppointmentError.INVALID_DATE
+            )
+        }
+
+        viewModelScope.launch {
+            _uiState.update {
+                it.copy(
+                    isSaving = true,
+                    saveSuccess = false,
+                    error = null
+                )
+            }
+
+            try {
+                val updatedAppointment = appointment.copy(
+                    title = cleanTitle,
+                    description = description.trim(),
+                    date = date
+                )
+
+                repository.update(updatedAppointment)
+
+                reminderScheduler.cancel(appointment.id)
+
+                reminderScheduler.schedule(
+                    appointmentId = appointment.id,
+                    title = cleanTitle,
+                    date = date
                 )
 
                 _uiState.update {
                     it.copy(
                         isSaving = false,
+                        saveSuccess = true,
                         error = null
                     )
                 }
@@ -122,6 +208,12 @@ class PregnancyAppointmentViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.delete(appointment)
+
+                reminderScheduler.cancel(appointment.id)
+
+                _uiState.update {
+                    it.copy(error = null)
+                }
             } catch (_: Exception) {
                 _uiState.update {
                     it.copy(

@@ -1,6 +1,10 @@
-
 package com.luna.womenshealth.feature.pregnancy
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,11 +13,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DatePicker
@@ -24,17 +28,21 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.luna.womenshealth.R
 import java.time.Instant
 import java.time.LocalDate
@@ -50,8 +58,52 @@ fun PregnancyAppointmentsScreen(
 ) {
     val state by viewModel.uiState.collectAsState()
 
-    var showAddDialog by remember { mutableStateOf(false) }
-    var showPastAppointments by remember { mutableStateOf(false) }
+    var showAddDialog by remember {
+        mutableStateOf(false)
+    }
+
+    var showPastAppointments by remember {
+        mutableStateOf(false)
+    }
+
+    var editingAppointment by remember {
+        mutableStateOf<PregnancyAppointment?>(null)
+    }
+
+    val context = LocalContext.current
+
+    val notificationPermissionLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.RequestPermission(),
+            onResult = { }
+        )
+
+    val openAddAppointmentDialog = {
+        editingAppointment = null
+
+        if (
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(
+                Manifest.permission.POST_NOTIFICATIONS
+            )
+        }
+
+        showAddDialog = true
+    }
+
+    // بستن فرم فقط پس از ذخیره موفق
+    LaunchedEffect(state.saveSuccess) {
+        if (state.saveSuccess) {
+            showAddDialog = false
+            editingAppointment = null
+            viewModel.consumeSaveSuccess()
+        }
+    }
 
     LazyColumn(
         modifier = modifier
@@ -62,7 +114,9 @@ fun PregnancyAppointmentsScreen(
         item {
             Column {
                 Text(
-                    text = stringResource(R.string.pregnancy_appointments_title),
+                    text = stringResource(
+                        R.string.pregnancy_appointments_title
+                    ),
                     style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground
@@ -71,7 +125,9 @@ fun PregnancyAppointmentsScreen(
                 Spacer(Modifier.height(6.dp))
 
                 Text(
-                    text = stringResource(R.string.pregnancy_appointments_subtitle),
+                    text = stringResource(
+                        R.string.pregnancy_appointments_subtitle
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -90,7 +146,9 @@ fun PregnancyAppointmentsScreen(
                     modifier = Modifier.padding(18.dp)
                 ) {
                     Text(
-                        text = stringResource(R.string.pregnancy_appointments_upcoming_count),
+                        text = stringResource(
+                            R.string.pregnancy_appointments_upcoming_count
+                        ),
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         fontWeight = FontWeight.SemiBold
@@ -109,18 +167,24 @@ fun PregnancyAppointmentsScreen(
         }
 
         item {
-            Button(
-                onClick = { showAddDialog = true },
+            androidx.compose.material3.Button(
+                onClick = {
+                    openAddAppointmentDialog()
+                },
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(16.dp)
             ) {
-                Text(stringResource(R.string.pregnancy_appointment_add))
+                Text(
+                    stringResource(R.string.pregnancy_appointment_add)
+                )
             }
         }
 
         item {
             Text(
-                text = stringResource(R.string.pregnancy_appointments_upcoming),
+                text = stringResource(
+                    R.string.pregnancy_appointments_upcoming
+                ),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold
             )
@@ -129,7 +193,9 @@ fun PregnancyAppointmentsScreen(
         if (state.isLoading) {
             item {
                 Text(
-                    text = stringResource(R.string.pregnancy_appointments_loading),
+                    text = stringResource(
+                        R.string.pregnancy_appointments_loading
+                    ),
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
@@ -149,6 +215,10 @@ fun PregnancyAppointmentsScreen(
                 AppointmentCard(
                     appointment = appointment,
                     language = language,
+                    onEdit = {
+                        editingAppointment = appointment
+                        showAddDialog = true
+                    },
                     onDelete = {
                         viewModel.deleteAppointment(appointment)
                     }
@@ -193,6 +263,10 @@ fun PregnancyAppointmentsScreen(
                     AppointmentCard(
                         appointment = appointment,
                         language = language,
+                        onEdit = {
+                            editingAppointment = appointment
+                            showAddDialog = true
+                        },
                         onDelete = {
                             viewModel.deleteAppointment(appointment)
                         }
@@ -227,14 +301,31 @@ fun PregnancyAppointmentsScreen(
 
     if (showAddDialog) {
         AddAppointmentDialog(
+            appointment = editingAppointment,
+            language = language,
             isSaving = state.isSaving,
             onDismiss = {
-                if (!state.isSaving) showAddDialog = false
+                if (!state.isSaving) {
+                    showAddDialog = false
+                    editingAppointment = null
+                }
             },
             onSave = { title, description, date ->
-                viewModel.addAppointment(title, description, date)
-                if (title.isNotBlank() && !date.isBefore(LocalDate.now())) {
-                    showAddDialog = false
+                val appointment = editingAppointment
+
+                if (appointment == null) {
+                    viewModel.addAppointment(
+                        title = title,
+                        description = description,
+                        date = date
+                    )
+                } else {
+                    viewModel.updateAppointment(
+                        appointment = appointment,
+                        title = title,
+                        description = description,
+                        date = date
+                    )
                 }
             }
         )
@@ -245,9 +336,12 @@ fun PregnancyAppointmentsScreen(
 private fun AppointmentCard(
     appointment: PregnancyAppointment,
     language: String,
+    onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    var showDeleteDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember {
+        mutableStateOf(false)
+    }
 
     val locale = if (language == "fa") {
         Locale.forLanguageTag("fa")
@@ -268,7 +362,9 @@ private fun AppointmentCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+        elevation = CardDefaults.cardElevation(
+            defaultElevation = 1.dp
+        )
     ) {
         Column(
             modifier = Modifier.padding(16.dp),
@@ -298,8 +394,27 @@ private fun AppointmentCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = { showDeleteDialog = true }) {
-                    Text(stringResource(R.string.pregnancy_appointment_delete))
+                TextButton(
+                    onClick = onEdit
+                ) {
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_appointment_edit
+                        )
+                    )
+                }
+
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = true
+                    }
+                ) {
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_appointment_delete
+                        ),
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             }
         }
@@ -307,12 +422,22 @@ private fun AppointmentCard(
 
     if (showDeleteDialog) {
         AlertDialog(
-            onDismissRequest = { showDeleteDialog = false },
+            onDismissRequest = {
+                showDeleteDialog = false
+            },
             title = {
-                Text(stringResource(R.string.pregnancy_appointment_delete_title))
+                Text(
+                    stringResource(
+                        R.string.pregnancy_appointment_delete_title
+                    )
+                )
             },
             text = {
-                Text(stringResource(R.string.pregnancy_appointment_delete_message))
+                Text(
+                    stringResource(
+                        R.string.pregnancy_appointment_delete_message
+                    )
+                )
             },
             confirmButton = {
                 TextButton(
@@ -321,12 +446,24 @@ private fun AppointmentCard(
                         onDelete()
                     }
                 ) {
-                    Text(stringResource(R.string.pregnancy_appointment_delete))
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_appointment_delete
+                        )
+                    )
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDeleteDialog = false }) {
-                    Text(stringResource(R.string.pregnancy_action_cancel))
+                TextButton(
+                    onClick = {
+                        showDeleteDialog = false
+                    }
+                ) {
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_action_cancel
+                        )
+                    )
                 }
             }
         )
@@ -334,7 +471,9 @@ private fun AppointmentCard(
 }
 
 @Composable
-private fun EmptyAppointmentsCard(message: String) {
+private fun EmptyAppointmentsCard(
+    message: String
+) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(18.dp),
@@ -353,19 +492,57 @@ private fun EmptyAppointmentsCard(message: String) {
 
 @Composable
 private fun AddAppointmentDialog(
+    appointment: PregnancyAppointment?,
+    language: String,
     isSaving: Boolean,
     onDismiss: () -> Unit,
     onSave: (String, String, LocalDate) -> Unit
 ) {
-    var title by remember { mutableStateOf("") }
-    var description by remember { mutableStateOf("") }
-    var selectedDate by remember { mutableStateOf(LocalDate.now()) }
-    var showDatePicker by remember { mutableStateOf(false) }
+    var title by remember(appointment?.id) {
+        mutableStateOf(appointment?.title.orEmpty())
+    }
+
+    var description by remember(appointment?.id) {
+        mutableStateOf(appointment?.description.orEmpty())
+    }
+
+    var selectedDate by remember(appointment?.id) {
+        mutableStateOf(
+            appointment?.date ?: LocalDate.now()
+        )
+    }
+
+    var showDatePicker by remember {
+        mutableStateOf(false)
+    }
+
+    val locale = if (language == "fa") {
+        Locale.forLanguageTag("fa")
+    } else {
+        Locale.ENGLISH
+    }
+
+    val dateFormatter = remember(language) {
+        DateTimeFormatter.ofPattern(
+            if (language == "fa") "yyyy/MM/dd" else "MMM dd, yyyy",
+            locale
+        )
+    }
 
     AlertDialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = {
+            if (!isSaving) onDismiss()
+        },
         title = {
-            Text(stringResource(R.string.pregnancy_appointment_add_title))
+            Text(
+                stringResource(
+                    if (appointment == null) {
+                        R.string.pregnancy_appointment_add_title
+                    } else {
+                        R.string.pregnancy_appointment_edit
+                    }
+                )
+            )
         },
         text = {
             Column(
@@ -373,38 +550,59 @@ private fun AddAppointmentDialog(
             ) {
                 OutlinedTextField(
                     value = title,
-                    onValueChange = { title = it },
+                    onValueChange = {
+                        title = it
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     label = {
-                        Text(stringResource(R.string.pregnancy_appointment_title_label))
+                        Text(
+                            stringResource(
+                                R.string.pregnancy_appointment_title_label
+                            )
+                        )
                     },
-                    singleLine = true
+                    singleLine = true,
+                    enabled = !isSaving
                 )
 
                 OutlinedTextField(
                     value = description,
-                    onValueChange = { description = it },
+                    onValueChange = {
+                        description = it
+                    },
                     modifier = Modifier.fillMaxWidth(),
                     label = {
-                        Text(stringResource(R.string.pregnancy_appointment_description_label))
+                        Text(
+                            stringResource(
+                                R.string.pregnancy_appointment_description_label
+                            )
+                        )
                     },
                     minLines = 2,
-                    maxLines = 4
+                    maxLines = 4,
+                    enabled = !isSaving
                 )
 
                 Text(
                     text = stringResource(
                         R.string.pregnancy_appointment_selected_date,
-                        selectedDate.toString()
+                        selectedDate.format(dateFormatter)
                     ),
                     style = MaterialTheme.typography.bodyMedium
                 )
 
                 FilledTonalButton(
-                    onClick = { showDatePicker = true },
-                    modifier = Modifier.fillMaxWidth()
+                    onClick = {
+                        showDatePicker = true
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = !isSaving
                 ) {
-                    Text(stringResource(R.string.pregnancy_appointment_choose_date))
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_appointment_choose_date
+                        )
+                    )
                 }
             }
         },
@@ -412,15 +610,26 @@ private fun AddAppointmentDialog(
             TextButton(
                 enabled = title.isNotBlank() && !isSaving,
                 onClick = {
-                    onSave(title, description, selectedDate)
+                    onSave(
+                        title,
+                        description,
+                        selectedDate
+                    )
                 }
             ) {
-                Text(
-                    stringResource(
-                        if (isSaving) R.string.pregnancy_saving
-                        else R.string.pregnancy_action_save
+                if (isSaving) {
+                    CircularProgressIndicator(
+                        modifier = Modifier
+                            .size(18.dp),
+                        strokeWidth = 2.dp
                     )
-                )
+                } else {
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_action_save
+                        )
+                    )
+                }
             }
         },
         dismissButton = {
@@ -428,7 +637,11 @@ private fun AddAppointmentDialog(
                 enabled = !isSaving,
                 onClick = onDismiss
             ) {
-                Text(stringResource(R.string.pregnancy_action_cancel))
+                Text(
+                    stringResource(
+                        R.string.pregnancy_action_cancel
+                    )
+                )
             }
         }
     )
@@ -442,7 +655,9 @@ private fun AddAppointmentDialog(
         )
 
         DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
+            onDismissRequest = {
+                showDatePicker = false
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -451,15 +666,28 @@ private fun AddAppointmentDialog(
                                 .atZone(ZoneOffset.UTC)
                                 .toLocalDate()
                         }
+
                         showDatePicker = false
                     }
                 ) {
-                    Text(stringResource(R.string.pregnancy_action_confirm))
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_action_confirm
+                        )
+                    )
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) {
-                    Text(stringResource(R.string.pregnancy_action_cancel))
+                TextButton(
+                    onClick = {
+                        showDatePicker = false
+                    }
+                ) {
+                    Text(
+                        stringResource(
+                            R.string.pregnancy_action_cancel
+                        )
+                    )
                 }
             }
         ) {

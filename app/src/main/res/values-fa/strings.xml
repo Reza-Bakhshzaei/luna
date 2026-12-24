@@ -374,4 +374,18 @@
     <string name="pregnancy_appointment_error_delete">حذف قرار انجام نشد. دوباره تلاش کنید.</string>
     <string name="pregnancy_action_save">ذخیره</string>
 
+    <string name="pregnancy_notification_channel">یادآوری‌های بارداری</string>
+    <string name="pregnancy_notification_channel_description">یادآوری قرارهای دوران بارداری</string>
+    <string name="pregnancy_appointment_reminder_title">یادآوری قرار بارداری</string>
+    <string name="pregnancy_appointment_reminder_message">فردا قرار دارید: %1$s</string>
+
+    <string name="pregnancy_appointment_edit">ویرایش قرار</string>
+
+    <string name="calendar_events_title">رویدادهای این روز</string>
+    <string name="calendar_event_estimated">پیش‌بینی‌شده</string>
+    <string name="calendar_event_pregnancy_week">هفته بارداری</string>
+    <string name="calendar_event_pregnancy_milestone">مناسبت بارداری</string>
+    <string name="calendar_event_appointment">قرار پزشکی</string>
+    <string name="calendar_event_reminder">یادآوری سلامت</string>
+
 </resources>
